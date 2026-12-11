@@ -1,1 +1,223 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fajr Albalawi | Cybersecurity Portfolio</title>
+<meta name="description" content="Fajr Albalawi — Information Technology student specializing in Cybersecurity. Explore projects, skills and experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080910;
+  --panel:#10111c;
+  --purple:#a78bfa;
+  --text:#f4f2fa;
+  --muted:#9998aa;
+  --border:#252437;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  line-height:1.7;
+}
+a {color:inherit;text-decoration:none}
+.container {width:min(1080px,90%);margin:auto}
+nav {
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--border);
+}
+.logo {font-size:20px;font-weight:800;letter-spacing:2px}
+.logo span {color:var(--purple)}
+.navlinks {display:flex;gap:27px;font-size:13px;color:var(--muted)}
+.navlinks a:hover {color:var(--purple)}
+.hero {padding:115px 0 105px}
+.tag {
+  display:inline-block;color:var(--purple);
+  border:1px solid #41315f;border-radius:30px;
+  padding:5px 13px;font:12px 'JetBrains Mono',monospace;
+  margin-bottom:25px;
+}
+.hero h1 {font-size:clamp(42px,8vw,76px);line-height:1.1;letter-spacing:-3px}
+.hero h1 span {color:var(--purple)}
+.hero p {color:var(--muted);max-width:610px;margin:25px 0;font-size:16px}
+.buttons {display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn {padding:12px 21px;border-radius:7px;font-size:13px;font-weight:600}
+.primary {background:var(--purple);color:#100d1a}
+.secondary {border:1px solid var(--border)}
+section {padding:65px 0}
+.section-label {
+  color:var(--purple);font:12px 'JetBrains Mono',monospace;
+  margin-bottom:10px;
+}
+h2 {font-size:30px;letter-spacing:-1px;margin-bottom:27px}
+.about {max-width:750px;color:var(--muted)}
+.grid {display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.card {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:25px;transition:.2s;
+}
+.card:hover {border-color:var(--purple);transform:translateY(-3px)}
+.card h3 {font-size:17px;margin:12px 0 8px}
+.card p {font-size:13px;color:var(--muted)}
+.card .number {font:12px 'JetBrains Mono',monospace;color:var(--purple)}
+.skills {display:flex;flex-wrap:wrap;gap:11px}
+.skill {
+  background:var(--panel);border:1px solid var(--border);
+  padding:10px 16px;border-radius:7px;font-size:13px;color:#d5cde8;
+}
+.timeline {border-left:1px solid #51416f;padding-left:23px}
+.timeline p {color:var(--muted);font-size:14px;margin-top:8px}
+.timeline h3 {font-size:17px}
+.contact {
+  background:linear-gradient(120deg,#171226,#10111c);
+  border:1px solid var(--border);border-radius:14px;padding:38px;
+}
+.contact p {color:var(--muted);margin:12px 0 22px}
+footer {padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+footer .container {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:650px) {
+  .navlinks {gap:12px;font-size:11px}
+  .grid {grid-template-columns:1fr}
+  .hero {padding:85px 0}
+  h2 {font-size:25px}
+  .contact {padding:25px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<nav>
+  <a href="#" class="logo">FAJR<span>.</span></a>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="tag">CYBERSECURITY · INFORMATION TECHNOLOGY</div>
+  <h1>Hi, I'm Fajr.<br><span>Securing the digital world.</span></h1>
+  <p>
+    Information Technology student at the University of Tabuk,
+    focused on Cybersecurity, security operations, and exploring
+    both offensive and defensive security.
+  </p>
+  <div class="buttons">
+    <a class="btn primary" href="#projects">Explore My Work ↗</a>
+    <a class="btn secondary" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank">LinkedIn ↗</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-label">01 / ABOUT ME</div>
+  <h2>Who I Am</h2>
+  <p class="about">
+    I am an Information Technology student at the University of Tabuk,
+    currently in my final semester, with an interest in Cybersecurity.
+    I enjoy learning how systems work, understanding security threats,
+    and building practical projects that connect technology with
+    real-world challenges. My interests include Purple Team operations,
+    threat detection, and security analysis.
+  </p>
+</section>
+
+<section id="skills">
+  <div class="section-label">02 / TECHNICAL SKILLS</div>
+  <h2>My Toolkit</h2>
+  <div class="skills">
+    <span class="skill">Cybersecurity Fundamentals</span>
+    <span class="skill">Networking</span>
+    <span class="skill">Linux</span>
+    <span class="skill">Python</span>
+    <span class="skill">Wireshark</span>
+    <span class="skill">Active Directory</span>
+    <span class="skill">SQL & Databases</span>
+    <span class="skill">YOLO / Computer Vision</span>
+    <span class="skill">AI Fundamentals</span>
+    <span class="skill">Security Analysis</span>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">03 / SELECTED WORK</div>
+  <h2>Projects & Experience</h2>
+  <div class="grid">
+    <article class="card">
+      <div class="number">PROJECT 01</div>
+      <h3>TAMAM — Smart Property Platform</h3>
+      <p>
+        An AI-powered platform for property and owners' associations.
+        Uses AI to analyze maintenance requests and suggest priorities.
+        Developed as part of the Riyadah AI Hackathon team.
+      </p>
+    </article>
+    <article class="card">
+      <div class="number">PROJECT 02</div>
+      <h3>CHATTIE — AI Assistant</h3>
+      <p>
+        An AI assistant integrated into the University of Tabuk
+        web messaging system, using Google's Gemini technology.
+      </p>
+    </article>
+    <article class="card">
+      <div class="number">PROJECT 03</div>
+      <h3>YOLO11n — Object Detection</h3>
+      <p>
+        A computer vision project using YOLO11n, trained through
+        Google Colab and Roboflow for object detection.
+      </p>
+    </article>
+    <article class="card">
+      <div class="number">PROJECT 04</div>
+      <h3>Password Strength Checker</h3>
+      <p>
+        A Python application built with CustomTkinter to evaluate
+        password strength and demonstrate password security concepts.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-label">04 / EDUCATION</div>
+  <h2>Academic Background</h2>
+  <div class="timeline">
+    <h3>Bachelor's Degree in Information Technology</h3>
+    <p>College of Computers and Information Technology</p>
+    <p>University of Tabuk · Final Semester</p>
+    <p>Cybersecurity Track</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">05 / GET IN TOUCH</div>
+  <div class="contact">
+    <h2>Let's Connect.</h2>
+    <p>
+      Interested in cybersecurity opportunities, collaboration,
+      and connecting with people in the technology field.
+    </p>
+    <div class="buttons">
+      <a class="btn primary" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank">Connect on LinkedIn ↗</a>
+      <a class="btn secondary" href="https://github.com/">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Fajr Albalawi</span>
+    <span>Built with curiosity & code.</span>
+  </div>
+</footer>
+</div>
+</body>
+</html>
+
