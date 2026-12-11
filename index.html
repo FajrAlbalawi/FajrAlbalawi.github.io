@@ -222,6 +222,75 @@ footer{
 .detail .tags{margin-bottom:20px}
 .lang-ar{direction:rtl;text-align:right}
 .lang-ar .skill-card ul,.lang-ar .detail ul{padding-left:0;padding-right:18px}
+
+/* Clearer always-visible terminal */
+.terminal{
+  border:1px solid #bd79c9;
+  box-shadow:0 0 0 1px #ed8bd222,0 18px 60px #0008;
+}
+.term-output{
+  height:270px;
+  font-size:14px;
+  line-height:2;
+}
+.term-inputrow{
+  min-height:58px;
+  background:#171020;
+}
+#terminalInput{
+  font-size:14px;
+}
+
+/* Dedicated contact cards */
+.contact-cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:22px;
+}
+.contact-card{
+  background:linear-gradient(145deg,#21152b,#110d19);
+  border:1px solid #493354;
+  border-radius:14px;
+  padding:24px;
+  min-height:175px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:15px;
+  transition:.25s;
+}
+.contact-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--pink);
+}
+.contact-icon{
+  width:43px;height:43px;
+  display:flex;align-items:center;justify-content:center;
+  background:#ed8bd21b;
+  border:1px solid #ed8bd244;
+  border-radius:10px;
+  font-size:22px;
+}
+.contact-card h3{margin:0;font-size:17px}
+.contact-card p{margin:0;color:var(--muted);font-size:13px}
+.contact-card a,.contact-card button{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:fit-content;
+  padding:10px 14px;
+  border-radius:7px;
+  border:1px solid var(--pink);
+  background:transparent;
+  color:var(--pink);
+  font-size:12px;font-weight:700;
+}
+.contact-card a:hover,.contact-card button:hover{
+  background:var(--pink);color:#160c1a;
+}
+@media(max-width:540px){
+  .contact-cards{grid-template-columns:1fr}
+}
+
 @media(max-width:800px){
   .hero{grid-template-columns:1fr;padding-top:25px}
   .grid,.skill-grid,.cert-grid{grid-template-columns:repeat(2,1fr)}
@@ -471,18 +540,46 @@ footer{
       </div>
     </section>
 
-    <section class="section" id="contact">
-      <div class="section-head">
-        <div class="kicker">06 / LET'S CONNECT</div>
-        <h2>Contact <span class="gradient">Me</span></h2>
-        <p class="sub">For professional opportunities, technical discussions, and collaboration.</p>
+   
+<section class="section" id="contact">
+  <div class="section-head">
+    <div class="kicker">06 / LET'S CONNECT</div>
+    <h2>Contact <span class="gradient">Me</span></h2>
+    <p class="sub">
+      For professional opportunities, technical discussions, and collaboration.
+    </p>
+  </div>
+
+  <div class="contact-cards">
+
+    <div class="contact-card">
+      <div class="contact-icon">✉</div>
+      <div>
+        <h3>Email Me</h3>
+        <p>ffajr435s@gmail.com</p>
       </div>
-      <div class="contact-row">
-        <a class="primary" href="mailto:ffajr435s@gmail.com">✉ ffajr435s@gmail.com</a>
-        <a class="secondary" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank">LinkedIn Profile ↗</a>
-        <button class="secondary" onclick="showCV()"><span class="cv-icon">PDF</span> Download CV</button>
+      <a href="mailto:ffajr435s@gmail.com">SEND AN EMAIL ↗</a>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">📄</div>
+      <div>
+        <h3>My Resume</h3>
+        <p>Professional CV · PDF</p>
       </div>
-    </section>
+      <button onclick="showCV()">CV COMING SOON</button>
+    </div>
+
+  </div>
+
+  <div class="contact-row">
+    <a class="secondary"
+       href="https://www.linkedin.com/in/fajr-albalawi/"
+       target="_blank">LinkedIn Profile ↗</a>
+  </div>
+</section>
+
+
   </main>
   <footer>FAJR OS · CYBERSECURITY PORTFOLIO · THINK • ANALYZE • DEFEND</footer>
 </div>
