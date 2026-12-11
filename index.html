@@ -1,1171 +1,390 @@
 
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080710">
-<title>Fajr Albalawi | Cybersecurity Portfolio</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAJR OS — Cybersecurity Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#080710;
-  --panel:#100d1b;
-  --panel2:#171225;
-  --pink:#ff66c4;
-  --purple:#a783ff;
-  --text:#f7f1ff;
-  --muted:#a99db9;
-  --line:rgba(199,165,255,.16);
-  --mono:"DM Mono",monospace;
-  --font:"Manrope",sans-serif;
+  --bg:#080910;
+  --panel:#10111d;
+  --panel2:#151626;
+  --line:#29283d;
+  --pink:#f28acb;
+  --purple:#a78bfa;
+  --text:#f4f1fa;
+  --muted:#9290a5;
+  --green:#8ee6bd;
 }
-
-* { box-sizing:border-box; }
-
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,sans-serif;overflow:hidden;
 }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--font);
-  overflow-x:hidden;
+button{font:inherit;cursor:pointer}
+.mono{font-family:"Space Mono",monospace}
+#boot{
+  position:fixed;inset:0;z-index:99;background:#080910;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:24px;
 }
-
-body::before {
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-2;
-  background:
-    radial-gradient(ellipse at 10% 20%,#7c39a322,transparent 36%),
-    radial-gradient(ellipse at 90% 40%,#e34ba51b,transparent 34%),
-    linear-gradient(140deg,#080710,#0d0917 55%,#10091b);
+.boot-content{max-width:520px;width:100%}
+.boot-logo{
+  font:700 clamp(38px,9vw,68px) "Space Mono",monospace;
+  letter-spacing:-5px;
+  background:linear-gradient(90deg,var(--pink),var(--purple));
+  -webkit-background-clip:text;color:transparent;
 }
-
-#network {
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:-1;
-  pointer-events:none;
-}
-
-a { color:inherit;text-decoration:none; }
-button { font:inherit; }
-.wrap { width:min(1120px,calc(100% - 44px));margin:auto; }
-.mono { font-family:var(--mono); }
-
-header {
-  position:fixed;
-  top:0;left:0;right:0;
-  z-index:20;
-  background:#080710d9;
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);
-}
-
-nav {
-  height:74px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.logo {
-  font-weight:800;
-  letter-spacing:.13em;
-  font-size:17px;
-}
-
-.logo span { color:var(--pink); }
-
-.navlinks {
-  display:flex;
-  gap:23px;
-  font:10px var(--mono);
-  color:var(--muted);
-}
-
-.navlinks a { transition:.2s; }
-.navlinks a:hover { color:var(--pink); }
-
-.navtools { display:flex;gap:9px; }
-
-.navbtn {
-  border:1px solid var(--line);
-  color:var(--text);
-  background:#171125;
-  padding:9px 13px;
-  border-radius:8px;
-  font:10px var(--mono);
-  cursor:pointer;
-}
-
-#menu { display:none; }
-
-.hero {
-  min-height:790px;
-  padding-top:110px;
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  align-items:center;
-  gap:40px;
-  position:relative;
-}
-
-.statusline {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:var(--pink);
-  font:11px var(--mono);
-  letter-spacing:.15em;
-}
-
-.statusdot {
-  width:7px;height:7px;
-  background:#7cf3b3;
-  border-radius:50%;
-  box-shadow:0 0 12px #7cf3b3;
-}
-
-.hero h1 {
-  font-size:clamp(56px,8vw,98px);
-  letter-spacing:-.075em;
-  line-height:.95;
-  margin:27px 0 22px;
-  font-weight:800;
-}
-
-.gradient {
-  background:linear-gradient(100deg,#fff 5%,#ff8bd4 50%,#a783ff 95%);
-  color:transparent;
-  -webkit-background-clip:text;
-  background-clip:text;
-}
-
-.slogan {
-  font:clamp(13px,1.5vw,16px)/2 var(--mono);
-  color:#e7d7fa;
-  letter-spacing:.04em;
-}
-
-.role {
-  color:var(--pink);
-  font:11px var(--mono);
-  margin-top:17px;
-  line-height:1.8;
-}
-
-.description {
-  max-width:550px;
-  color:var(--muted);
-  font-size:13px;
-  line-height:2;
-  margin:25px 0 30px;
-}
-
-.buttons { display:flex;gap:12px;flex-wrap:wrap; }
-
-.button {
-  display:inline-block;
-  padding:13px 18px;
-  border-radius:8px;
-  font:10px var(--mono);
-  border:1px solid var(--line);
-  transition:.25s;
-}
-
-.button.primary {
-  color:#160a1d;
+.boot-sub{color:var(--muted);font-size:12px;letter-spacing:3px;margin:12px}
+.boot-line{height:3px;background:#242337;margin:35px 0 15px;overflow:hidden}
+.boot-progress{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width 1.5s}
+.boot-status{color:var(--green);font:11px "Space Mono";margin:18px}
+.start-btn{
   background:linear-gradient(100deg,var(--pink),var(--purple));
-  border:0;
-  font-weight:700;
+  color:#100d19;border:0;padding:14px 28px;border-radius:7px;
+  font-weight:800;letter-spacing:1px;margin-top:18px;
 }
-
-.button:hover {
-  transform:translateY(-4px);
-  box-shadow:0 10px 35px #b34dba30;
+#desktop{height:100dvh;display:none;flex-direction:column}
+.topbar{
+  height:48px;flex-shrink:0;background:#0d0e18;
+  border-bottom:1px solid var(--line);display:flex;
+  align-items:center;justify-content:space-between;padding:0 20px;
 }
-
-.visual {
-  min-height:390px;
-  display:grid;
-  place-items:center;
-  position:relative;
+.brand{font:700 13px "Space Mono";letter-spacing:1px}
+.brand span{color:var(--pink)}
+.top-right{display:flex;align-items:center;gap:16px;color:var(--muted);font:11px "Space Mono"}
+.status-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px}
+.workspace{display:flex;flex:1;min-height:0}
+.sidebar{
+  width:215px;flex-shrink:0;background:#0d0e18;
+  border-right:1px solid var(--line);padding:24px 13px;
 }
-
-.radar {
-  width:min(340px,75vw);
-  aspect-ratio:1;
-  border:1px solid #bd8aff55;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  position:relative;
-  background:radial-gradient(circle,#a879ff20,transparent 68%);
-  box-shadow:inset 0 0 65px #9d68ff18,0 0 75px #a879ff12;
+.profile{
+  padding:14px 12px 23px;border-bottom:1px solid var(--line);
+  margin-bottom:20px;
 }
-
-.radar::before,.radar::after {
-  content:"";
-  position:absolute;
-  inset:12%;
-  border:1px solid #ff8bd633;
-  border-radius:50%;
-  transform:rotateX(65deg) rotate(35deg);
+.avatar{
+  width:49px;height:49px;border-radius:13px;
+  background:linear-gradient(135deg,#f28acb,#9c78ed);
+  color:#171020;display:grid;place-items:center;
+  font:700 21px "Space Mono";margin-bottom:13px;
 }
-
-.radar::after {
-  inset:2%;
-  transform:rotateX(65deg) rotate(-35deg);
-  border-color:#a879ff55;
+.profile strong{display:block;font-size:13px}
+.profile small{display:block;color:var(--muted);font:10px "Space Mono";margin-top:5px}
+.nav-label{color:#65647a;font:10px "Space Mono";padding:8px 12px}
+.nav-btn{
+  display:flex;align-items:center;gap:12px;width:100%;
+  padding:12px;border:1px solid transparent;border-radius:7px;
+  background:transparent;color:var(--muted);text-align:left;
+  font-size:12px;margin:3px 0;
 }
-
-.radar-core {
-  width:112px;height:112px;
-  border-radius:28px;
-  transform:rotate(45deg);
-  background:linear-gradient(135deg,var(--pink),var(--purple));
-  box-shadow:0 0 65px #bd62f788;
-  display:grid;
-  place-items:center;
+.nav-btn:hover,.nav-btn.active{
+  background:#1a1729;border-color:#39304c;color:var(--pink)
 }
-
-.radar-core span {
-  transform:rotate(-45deg);
-  font:700 37px var(--mono);
-  color:#170c20;
+.nav-icon{width:18px;text-align:center;font-size:15px}
+.sidebar-bottom{margin-top:35px;padding:12px;color:var(--muted);font:10px "Space Mono";line-height:2}
+.main{flex:1;overflow:auto;padding:clamp(18px,4vw,42px)}
+.welcome{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:20px;flex-wrap:wrap;margin-bottom:30px
 }
-
-.float {
-  position:absolute;
-  padding:9px 12px;
-  border:1px solid var(--line);
-  border-radius:7px;
-  background:#110b1de8;
-  color:#d7c4f5;
-  font:9px var(--mono);
+.eyebrow{color:var(--pink);font:11px "Space Mono";letter-spacing:2px}
+h1{font-size:clamp(30px,5vw,54px);letter-spacing:-2px;margin:12px 0 8px}
+h1 span{color:var(--pink)}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.8;max-width:570px}
+.session{
+  border:1px solid var(--line);background:var(--panel);
+  border-radius:9px;padding:14px 17px;min-width:145px
 }
-
-.f1 { top:13%;left:0; }
-.f2 { right:-2%;top:34%; }
-.f3 { bottom:13%;left:8%; }
-
-.scroll {
-  position:absolute;
-  bottom:30px;
-  left:50%;
-  transform:translateX(-50%);
-  color:#82758f;
-  font:9px var(--mono);
-  letter-spacing:.2em;
+.session small{color:var(--muted);font:10px "Space Mono"}
+.session strong{display:block;font:18px "Space Mono";margin-top:7px}
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  font:12px "Space Mono";letter-spacing:1px;margin:30px 0 15px
 }
-
-section {
-  padding:95px 0;
-  border-top:1px solid #c7a5ff12;
+.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:9px;padding:19px;min-width:0
 }
-
-.heading {
-  margin-bottom:32px;
+.panel:hover{border-color:#625078}
+.stat-label{font:10px "Space Mono";color:var(--muted)}
+.stat-value{font-size:23px;font-weight:700;margin:13px 0 5px}
+.stat-note{font-size:11px;color:var(--muted)}
+.pink{color:var(--pink)}.purple{color:var(--purple)}.green{color:var(--green)}
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.about-text{font-size:13px;color:#c0bdce;line-height:2}
+.tag-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.tag{
+  border:1px solid #393149;background:#191625;color:#d6b4e9;
+  padding:7px 10px;border-radius:5px;font:10px "Space Mono"
 }
-
-.number {
-  color:var(--pink);
-  font:10px var(--mono);
-  letter-spacing:.18em;
+.project{
+  display:flex;flex-direction:column;min-height:190px;
 }
-
-.heading h2 {
-  font-size:clamp(30px,5vw,46px);
-  letter-spacing:-.055em;
-  margin:12px 0 0;
+.project-top{display:flex;justify-content:space-between;align-items:center}
+.file-icon{font-size:23px}
+.project h3{font-size:15px;margin:20px 0 8px}
+.project p{color:var(--muted);font-size:11px;line-height:1.8;flex:1}
+.project .tag{align-self:flex-start}
+.project-code{color:var(--pink);font:10px "Space Mono"}
+.timeline{border-left:1px solid #4b3c5c;padding:3px 0 3px 20px;margin:12px 0 12px 7px}
+.timeline strong{font-size:13px}
+.timeline p{font-size:11px;color:var(--muted);line-height:1.8}
+.contact-link{
+  display:inline-block;margin:10px 8px 0 0;padding:11px 15px;
+  color:var(--text);border:1px solid var(--line);border-radius:6px;
+  text-decoration:none;font-size:11px
 }
-
-.subheading {
-  color:#8f829f;
-  font:9px var(--mono);
-  margin-top:12px;
+.contact-link:hover{border-color:var(--pink);color:var(--pink)}
+.taskbar{
+  height:43px;flex-shrink:0;background:#0d0e18;
+  border-top:1px solid var(--line);display:flex;
+  align-items:center;justify-content:space-between;padding:0 18px;
+  color:var(--muted);font:10px "Space Mono"
 }
-
-.panel {
-  background:linear-gradient(145deg,#171124dd,#0e0b18ee);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:25px;
-  backdrop-filter:blur(12px);
+.task-left{display:flex;gap:18px;align-items:center}
+.task-brand{color:var(--pink);font-weight:bold}
+.lang-btn{
+  background:transparent;border:1px solid var(--line);
+  color:var(--text);padding:6px 10px;border-radius:5px;font-size:11px
 }
-
-.aboutgrid {
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:17px;
+@media(max-width:800px){
+  .sidebar{width:65px;padding:18px 7px}
+  .profile{padding:8px 4px 17px;text-align:center}
+  .avatar{margin:auto;width:38px;height:38px;font-size:16px}
+  .profile strong,.profile small,.nav-label,.nav-text,.sidebar-bottom{display:none}
+  .nav-btn{justify-content:center;padding:12px 4px}
+  .nav-icon{font-size:17px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-col{grid-template-columns:1fr}
 }
-
-.abouttext {
-  color:#c5b9d1;
-  font-size:13px;
-  line-height:2.1;
-}
-
-.abouttext strong { color:white; }
-
-.info {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:11px;
-}
-
-.infoitem {
-  padding:17px;
-  background:#1a1327;
-  border:1px solid var(--line);
-  border-radius:10px;
-}
-
-.infoitem b {
-  display:block;
-  color:var(--pink);
-  font-size:21px;
-  margin-bottom:8px;
-}
-
-.infoitem span {
-  font:9px var(--mono);
-  color:var(--muted);
-}
-
-.skillgroups {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
-}
-
-.skillbox h3 {
-  font-size:14px;
-  margin:0 0 17px;
-}
-
-.tags { display:flex;flex-wrap:wrap;gap:9px; }
-
-.tag {
-  padding:9px 11px;
-  border:1px solid var(--line);
-  border-radius:6px;
-  background:#1a1327;
-  color:#dfd2ef;
-  font:10px var(--mono);
-}
-
-.tag::before { content:"› ";color:var(--pink); }
-
-.projectgrid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-
-.project {
-  min-height:290px;
-  display:flex;
-  flex-direction:column;
-  transition:.3s;
-  position:relative;
-  overflow:hidden;
-}
-
-.project:hover {
-  transform:translateY(-7px);
-  border-color:#ff66c477;
-  box-shadow:0 20px 50px #b34dba19;
-}
-
-.projecthead {
-  display:flex;
-  justify-content:space-between;
-  color:var(--pink);
-  font:9px var(--mono);
-}
-
-.projecticon {
-  font-size:25px;
-  margin:24px 0 12px;
-  color:#c59bff;
-}
-
-.project h3 {
-  font-size:18px;
-  line-height:1.4;
-  margin:0 0 12px;
-}
-
-.project p {
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.9;
-  margin:0 0 20px;
-}
-
-.projectfoot {
-  margin-top:auto;
-  border-top:1px solid var(--line);
-  padding-top:14px;
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  color:#bca9d0;
-  font:9px var(--mono);
-}
-
-.projectfoot span:last-child { color:var(--pink); }
-
-.awardgrid {
-  display:grid;
-  grid-template-columns:.85fr 1.15fr;
-  gap:17px;
-}
-
-.awardbox {
-  min-height:260px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  background:linear-gradient(145deg,#301337,#171027 65%,#1d1230);
-  position:relative;
-  overflow:hidden;
-}
-
-.awardbox::after {
-  content:"03";
-  position:absolute;
-  right:15px;
-  bottom:-60px;
-  font-size:190px;
-  font-weight:800;
-  color:#ff8bd60d;
-}
-
-.awardbox small {
-  color:#ff8bd6;
-  font:10px var(--mono);
-  letter-spacing:.15em;
-}
-
-.awardbox h3 {
-  font-size:38px;
-  margin:20px 0;
-}
-
-.awardbox p {
-  color:#c6b4d8;
-  font:11px var(--mono);
-}
-
-.awarddetails h3 { font-size:20px;margin:4px 0 13px; }
-
-.awarddetails p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:2;
-}
-
-.terminal {
-  padding:0;
-  overflow:hidden;
-}
-
-.termheader {
-  height:46px;
-  display:flex;
-  align-items:center;
-  gap:7px;
-  padding:0 17px;
-  background:#1a1026;
-  border-bottom:1px solid var(--line);
-}
-
-.circle {
-  width:8px;height:8px;border-radius:50%;
-  background:#ff75c8;
-}
-.circle:nth-child(2) { background:#b18aff; }
-.circle:nth-child(3) { background:#6be2b0; }
-
-.termname {
-  margin-left:auto;
-  color:#9e8daf;
-  font:9px var(--mono);
-}
-
-.termbody {
-  padding:22px;
-  font:11px/2 var(--mono);
-  color:#d8c9e8;
-}
-
-.output {
-  min-height:200px;
-  max-height:300px;
-  overflow:auto;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.inputline { display:flex;gap:9px;align-items:center; }
-
-.prompt { color:var(--pink); }
-
-#command {
-  background:transparent;
-  border:0;
-  outline:0;
-  color:white;
-  width:100%;
-  font:11px var(--mono);
-  caret-color:var(--pink);
-}
-
-.termhint {
-  color:#82758f;
-  font:9px var(--mono);
-  margin-top:13px;
-}
-
-.contactgrid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:17px;
-}
-
-.contacttext {
-  color:var(--muted);
-  font-size:13px;
-  line-height:2;
-}
-
-.contactlink {
-  display:flex;
-  justify-content:space-between;
-  padding:17px 0;
-  border-bottom:1px solid var(--line);
-  font:11px var(--mono);
-}
-
-.contactlink span:last-child { color:var(--pink); }
-
-footer {
-  padding:27px 0;
-  display:flex;
-  justify-content:space-between;
-  color:#82758f;
-  font:9px var(--mono);
-}
-
-.reveal {
-  opacity:0;
-  transform:translateY(22px);
-  transition:opacity .7s,transform .7s;
-}
-
-.reveal.show { opacity:1;transform:none; }
-
-[dir="rtl"] body {
-  font-family:"IBM Plex Sans Arabic",sans-serif;
-}
-
-[dir="rtl"] .navlinks,
-[dir="rtl"] .mono,
-[dir="rtl"] .statusline,
-[dir="rtl"] .slogan,
-[dir="rtl"] .role,
-[dir="rtl"] .number,
-[dir="rtl"] .subheading,
-[dir="rtl"] .tag,
-[dir="rtl"] .projecthead,
-[dir="rtl"] .projectfoot,
-[dir="rtl"] .awardbox small,
-[dir="rtl"] .awardbox p,
-[dir="rtl"] .termname,
-[dir="rtl"] .termbody,
-[dir="rtl"] .contactlink,
-[dir="rtl"] footer {
-  font-family:"IBM Plex Sans Arabic",sans-serif;
-}
-
-@media(max-width:800px) {
-  .navlinks {
-    display:none;
-    position:absolute;
-    top:74px;
-    left:0;right:0;
-    padding:22px;
-    background:#100a19;
-    flex-direction:column;
-    border-bottom:1px solid var(--line);
-  }
-
-  .navlinks.open { display:flex; }
-  #menu { display:block; }
-
-  .hero {
-    grid-template-columns:1fr;
-    padding-top:120px;
-    padding-bottom:70px;
-    min-height:auto;
-  }
-
-  .visual { min-height:300px; }
-  .radar { width:260px; }
-  .scroll { display:none; }
-
-  .aboutgrid,.awardgrid,.contactgrid { grid-template-columns:1fr; }
-  .skillgroups { grid-template-columns:1fr; }
-  .projectgrid { grid-template-columns:1fr; }
-
-  section { padding:70px 0; }
-  .hero h1 { font-size:clamp(55px,15vw,80px); }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important;
-    animation:none!important;
-    transition:none!important;
-  }
-  .reveal { opacity:1;transform:none; }
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}
+  .topbar{padding:0 10px}
+  .top-right{gap:7px;font-size:9px}
+  .main{padding:19px 13px}
+  .session{min-width:120px}
 }
 </style>
 </head>
 
 <body>
-<canvas id="network"></canvas>
-
-<header>
-  <nav class="wrap">
-    <a class="logo" href="#home">FAJR<span>.</span></a>
-
-    <div class="navlinks" id="navlinks">
-      <a href="#about" data-en="ABOUT" data-ar="نبذة">ABOUT</a>
-      <a href="#skills" data-en="SKILLS" data-ar="المهارات">SKILLS</a>
-      <a href="#projects" data-en="PROJECTS" data-ar="المشاريع">PROJECTS</a>
-      <a href="#achievement" data-en="ACHIEVEMENT" data-ar="الإنجاز">ACHIEVEMENT</a>
-      <a href="#terminal" data-en="TERMINAL" data-ar="الطرفية">TERMINAL</a>
-      <a href="#contact" data-en="CONTACT" data-ar="تواصل">CONTACT</a>
-    </div>
-
-    <div class="navtools">
-      <button class="navbtn" id="language">عربي</button>
-      <button class="navbtn" id="menu">☰</button>
-    </div>
-  </nav>
-</header>
-
-<main>
-
-<!-- HERO -->
-<section class="wrap hero" id="home">
-  <div class="reveal">
-    <div class="statusline">
-      <i class="statusdot"></i>
-      <span data-en="CYBERSECURITY PORTFOLIO" data-ar="معرض أعمال الأمن السيبراني">CYBERSECURITY PORTFOLIO</span>
-    </div>
-
-    <h1><span class="gradient">FAJR</span><br>ALBALAWI</h1>
-
-    <div class="slogan"
-      data-en="THINK LIKE AN ATTACKER.<br>DEFEND LIKE A PROTECTOR."
-      data-ar="فكّري كالمهاجم.<br>واحمي كخط الدفاع.">
-      THINK LIKE AN ATTACKER.<br>DEFEND LIKE A PROTECTOR.
-    </div>
-
-    <div class="role">
-      ASPIRING SOC ANALYST<br>
-      ASPIRING PENETRATION TESTER
-    </div>
-
-    <p class="description"
-      data-en="Information Technology student specializing in Cybersecurity at the University of Tabuk. Interested in security operations, threat detection, network analysis, and practical security testing."
-      data-ar="طالبة تقنية معلومات في مسار الأمن السيبراني بجامعة تبوك. أهتم بالعمليات الأمنية واكتشاف التهديدات وتحليل الشبكات والاختبارات الأمنية العملية.">
-      Information Technology student specializing in Cybersecurity at the University of Tabuk. Interested in security operations, threat detection, network analysis, and practical security testing.
-    </p>
-
-    <div class="buttons">
-      <a class="button primary" href="#projects"
-        data-en="EXPLORE PROJECTS ↗" data-ar="استعرض المشاريع ↗">
-        EXPLORE PROJECTS ↗
-      </a>
-      <a class="button" href="#contact"
-        data-en="GET IN TOUCH" data-ar="تواصل معي">
-        GET IN TOUCH
-      </a>
-    </div>
+<div id="boot">
+  <div class="boot-content">
+    <div class="boot-logo">FAJR OS</div>
+    <div class="boot-sub mono">CYBERSECURITY PORTFOLIO · VERSION 2.0</div>
+    <div class="boot-line"><div class="boot-progress" id="progress"></div></div>
+    <div class="boot-status" id="bootStatus">INITIALIZING SYSTEM...</div>
+    <button class="start-btn" onclick="startSystem()">ENTER SYSTEM ↗</button>
+    <div class="boot-sub" style="margin-top:24px">THINK LIKE AN ATTACKER. DEFEND LIKE A PROTECTOR.</div>
   </div>
-
-  <div class="visual reveal">
-    <div class="radar">
-      <div class="radar-core"><span>FA</span></div>
-    </div>
-    <div class="float f1">[ SOC OPERATIONS ]</div>
-    <div class="float f2">[ ACTIVE DIRECTORY ]</div>
-    <div class="float f3">[ SECURITY LAB ]</div>
-  </div>
-
-  <div class="scroll">SCROLL TO EXPLORE ↓</div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap reveal">
-    <div class="heading">
-      <div class="number">01 / ABOUT ME</div>
-      <h2 data-en="Beyond the surface." data-ar="ما وراء السطح.">Beyond the surface.</h2>
-      <div class="subheading">GET TO KNOW MY APPROACH</div>
-    </div>
-
-    <div class="aboutgrid">
-      <div class="panel">
-        <p class="abouttext"
-          data-en="I'm <strong>Fajr Albalawi</strong>, an Information Technology student at the University of Tabuk, College of Computers and Information Technology, specializing in Cybersecurity. I am currently in my final semester. I enjoy understanding how systems work, analyzing security events, and exploring how defensive controls can identify suspicious activity. My goal is to keep developing practical skills through hands-on labs and real-world scenarios."
-          data-ar="أنا <strong>فجر البلوي</strong>، طالبة تقنية معلومات في جامعة تبوك، كلية الحاسبات وتقنية المعلومات، مسار الأمن السيبراني. أنا حاليًا في الفصل الدراسي الأخير. أستمتع بفهم آلية عمل الأنظمة وتحليل الأحداث الأمنية واستكشاف كيفية اكتشاف الأنشطة المشبوهة باستخدام وسائل الحماية. هدفي تطوير مهاراتي العملية من خلال المختبرات والتطبيقات الواقعية.">
-          I'm <strong>Fajr Albalawi</strong>, an Information Technology student at the University of Tabuk, College of Computers and Information Technology, specializing in Cybersecurity. I am currently in my final semester. I enjoy understanding how systems work, analyzing security events, and exploring how defensive controls can identify suspicious activity. My goal is to keep developing practical skills through hands-on labs and real-world scenarios.
-        </p>
-      </div>
-
-      <div class="info">
-        <div class="infoitem"><b>IT</b><span>FIELD OF STUDY</span></div>
-        <div class="infoitem"><b>CYBER</b><span>SPECIALIZATION</span></div>
-        <div class="infoitem"><b>SOC</b><span>CAREER INTEREST</span></div>
-        <div class="infoitem"><b>AD</b><span>LAB ENVIRONMENT</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="wrap reveal">
-    <div class="heading">
-      <div class="number">02 / TECHNICAL FOCUS</div>
-      <h2 data-en="Technical toolkit." data-ar="المجالات التقنية.">Technical toolkit.</h2>
-      <div class="subheading">AREAS OF INTEREST & PRACTICE</div>
-    </div>
-
-    <div class="skillgroups">
-      <div class="panel skillbox">
-        <h3>01 / SECURITY</h3>
-        <div class="tags">
-          <span class="tag">SOC Operations</span>
-          <span class="tag">SIEM</span>
-          <span class="tag">Threat Detection</span>
-          <span class="tag">Incident Response</span>
-          <span class="tag">Security Monitoring</span>
-          <span class="tag">DFIR</span>
-        </div>
-      </div>
-
-      <div class="panel skillbox">
-        <h3>02 / NETWORKING</h3>
-        <div class="tags">
-          <span class="tag">TCP/IP</span>
-          <span class="tag">Wireshark</span>
-          <span class="tag">Network Analysis</span>
-          <span class="tag">DNS</span>
-          <span class="tag">Network Security</span>
-        </div>
-      </div>
-
-      <div class="panel skillbox">
-        <h3>03 / SYSTEMS</h3>
-        <div class="tags">
-          <span class="tag">Active Directory</span>
-          <span class="tag">Windows Security</span>
-          <span class="tag">Linux</span>
-          <span class="tag">PowerShell</span>
-        </div>
-      </div>
-
-      <div class="panel skillbox">
-        <h3>04 / DEVELOPMENT</h3>
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">SQL</span>
-          <span class="tag">Security Testing</span>
-          <span class="tag">Web Application Security</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="wrap reveal">
-    <div class="heading">
-      <div class="number">03 / SELECTED PROJECTS</div>
-      <h2 data-en="Built to investigate." data-ar="مشاريع للتجربة والتحليل.">Built to investigate.</h2>
-      <div class="subheading">CYBERSECURITY PROJECTS</div>
-    </div>
-
-    <div class="projectgrid">
-
-      <article class="panel project">
-        <div class="projecthead"><span>PROJECT_01</span><span>01 / 03</span></div>
-        <div class="projecticon">⌘</div>
-        <h3>AD Purple Team Lab</h3>
-        <p
-          data-en="Active Directory Attack & Defense. Building a virtual enterprise environment, creating test accounts, simulating controlled attack scenarios, and analyzing security events to understand detection and response."
-          data-ar="مختبر الهجوم والدفاع باستخدام Active Directory. بناء بيئة شركة افتراضية وإنشاء حسابات تجريبية ومحاكاة سيناريوهات تدريبية مضبوطة وتحليل الأحداث الأمنية لفهم الاكتشاف والاستجابة.">
-          Active Directory Attack & Defense. Building a virtual enterprise environment, creating test accounts, simulating controlled attack scenarios, and analyzing security events to understand detection and response.
-        </p>
-        <div class="projectfoot"><span>ACTIVE DIRECTORY</span><span>IN PROGRESS</span></div>
-      </article>
-
-      <article class="panel project">
-        <div class="projecthead"><span>PROJECT_02</span><span>02 / 03</span></div>
-        <div class="projecticon">⌬</div>
-        <h3 data-en="Cybersecurity Project 02" data-ar="مشروع الأمن السيبراني الثاني">Cybersecurity Project 02</h3>
-        <p data-en="Project description will be added here." data-ar="ستضاف تفاصيل المشروع هنا.">Project description will be added here.</p>
-        <div class="projectfoot"><span>CYBERSECURITY</span><span>PROJECT</span></div>
-      </article>
-
-      <article class="panel project">
-        <div class="projecthead"><span>PROJECT_03</span><span>03 / 03</span></div>
-        <div class="projecticon">⟁</div>
-        <h3 data-en="Cybersecurity Project 03" data-ar="مشروع الأمن السيبراني الثالث">Cybersecurity Project 03</h3>
-        <p data-en="Project description will be added here." data-ar="ستضاف تفاصيل المشروع هنا.">Project description will be added here.</p>
-        <div class="projectfoot"><span>CYBERSECURITY</span><span>PROJECT</span></div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ACHIEVEMENT -->
-<section id="achievement">
-  <div class="wrap reveal">
-    <div class="heading">
-      <div class="number">04 / ACHIEVEMENT</div>
-      <h2 data-en="A moment to remember." data-ar="إنجاز أعتز به.">A moment to remember.</h2>
-      <div class="subheading">RIYADAH AI HACKATHON</div>
-    </div>
-
-    <div class="awardgrid">
-      <div class="panel awardbox">
-        <small>RIYADAH AI HACKATHON · 2026</small>
-        <div>
-          <h3 data-en="3rd Place" data-ar="المركز الثالث">3rd Place</h3>
-          <p>TEAM: إتمام · PROJECT: TAMAM</p>
-        </div>
-      </div>
-
-      <div class="panel awarddetails">
-        <h3 data-en="Riyadah AI Hackathon" data-ar="هاكاثون ريادة الذكي">Riyadah AI Hackathon</h3>
-        <p
-          data-en="Our team developed TAMAM, an AI-powered platform for property and owners’ associations. The platform analyzes maintenance requests and suggests priorities to support more efficient service management. The project achieved third place in the Digital Services & Solutions track."
-          data-ar="طوّر فريقنا مشروع «تمام»، وهو منصة مدعومة بالذكاء الاصطناعي لخدمة العقارات وجمعيات الملاك. تحلل المنصة طلبات الصيانة وتقترح الأولويات لدعم إدارة الخدمات بكفاءة أكبر. حقق المشروع المركز الثالث في مسار الخدمات والحلول الرقمية.">
-          Our team developed TAMAM, an AI-powered platform for property and owners’ associations. The platform analyzes maintenance requests and suggests priorities to support more efficient service management. The project achieved third place in the Digital Services & Solutions track.
-        </p>
-        <div class="tags">
-          <span class="tag">Artificial Intelligence</span>
-          <span class="tag">Digital Solutions</span>
-          <span class="tag">Team إتمام</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TERMINAL -->
-<section id="terminal">
-  <div class="wrap reveal">
-    <div class="heading">
-      <div class="number">05 / INTERACTIVE EXPERIENCE</div>
-      <h2 data-en="Enter the terminal." data-ar="ادخل إلى الطرفية.">Enter the terminal.</h2>
-      <div class="subheading">EXPLORE THE PORTFOLIO THROUGH COMMANDS</div>
-    </div>
-
-    <div class="panel terminal">
-      <div class="termheader">
-        <i class="circle"></i><i class="circle"></i><i class="circle"></i>
-        <span class="termname">fajr@portfolio:~</span>
-      </div>
-
-      <div class="termbody">
-        <div class="output" id="output">Welcome to Fajr's portfolio terminal.
-Type help to explore available commands.
 </div>
 
-        <form class="inputline" id="terminalForm">
-          <span class="prompt">visitor@fajr:~$</span>
-          <input id="command" autocomplete="off" spellcheck="false" aria-label="Terminal command">
-        </form>
-
-        <div class="termhint">HELP · ABOUT · SKILLS · PROJECTS · HACKATHON · CONTACT · CLEAR</div>
-      </div>
+<div id="desktop">
+  <header class="topbar">
+    <div class="brand">FAJR <span>OS</span> <span style="color:#777">/ PORTFOLIO</span></div>
+    <div class="top-right">
+      <span><i class="status-dot"></i>SYSTEM ONLINE</span>
+      <span id="clock">00:00</span>
+      <button class="lang-btn" onclick="toggleLang()" id="langButton">عربي</button>
     </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="profile">
+        <div class="avatar">FA</div>
+        <strong>FAJR ALBALAWI</strong>
+        <small>CYBERSECURITY</small>
+      </div>
+      <div class="nav-label" data-en="WORKSPACE" data-ar="مساحة العمل">WORKSPACE</div>
+      <button class="nav-btn active" onclick="showSection('dashboard',this)"><span class="nav-icon">⌂</span><span class="nav-text" data-en="Dashboard" data-ar="الرئيسية">Dashboard</span></button>
+      <button class="nav-btn" onclick="showSection('about',this)"><span class="nav-icon">◎</span><span class="nav-text" data-en="About Me" data-ar="نبذة عني">About Me</span></button>
+      <button class="nav-btn" onclick="showSection('skills',this)"><span class="nav-icon">⌘</span><span class="nav-text" data-en="Tech Arsenal" data-ar="المهارات التقنية">Tech Arsenal</span></button>
+      <button class="nav-btn" onclick="showSection('projects',this)"><span class="nav-icon">▤</span><span class="nav-text" data-en="Projects" data-ar="المشاريع">Projects</span></button>
+      <button class="nav-btn" onclick="showSection('experience',this)"><span class="nav-icon">◷</span><span class="nav-text" data-en="Achievement" data-ar="الإنجازات">Achievement</span></button>
+      <button class="nav-btn" onclick="showSection('contact',this)"><span class="nav-icon">✉</span><span class="nav-text" data-en="Contact" data-ar="التواصل">Contact</span></button>
+      <div class="sidebar-bottom">USER: FAJR<br>ACCESS: PUBLIC<br>LOCATION: KSA</div>
+    </aside>
+
+    <main class="main" id="mainContent">
+
+      <section id="dashboard" class="page">
+        <div class="welcome">
+          <div>
+            <div class="eyebrow" data-en="SYSTEM OVERVIEW / 001" data-ar="نظرة عامة على النظام / 001">SYSTEM OVERVIEW / 001</div>
+            <h1 data-en="Hello, I'm <span>Fajr.</span>" data-ar="مرحباً، أنا <span>فجر.</span>">Hello, I'm <span>Fajr.</span></h1>
+            <p class="subtitle" data-en="Information Technology student specializing in Cybersecurity at the University of Tabuk. Exploring how systems work, how threats operate, and how to detect and defend against them." data-ar="طالبة تقنية معلومات في مسار الأمن السيبراني بجامعة تبوك. أتعلم كيف تعمل الأنظمة، وكيف تُكتشف التهديدات ويُتعامل معها دفاعياً.">Information Technology student specializing in Cybersecurity at the University of Tabuk. Exploring how systems work, how threats operate, and how to detect and defend against them.</p>
+          </div>
+          <div class="session">
+            <small data-en="ACTIVE SESSION" data-ar="مدة الجلسة">ACTIVE SESSION</small>
+            <strong id="uptime">00:00:00</strong>
+            <small class="green">● ONLINE</small>
+          </div>
+        </div>
+
+        <div class="section-title" data-en="SYSTEM OVERVIEW" data-ar="نظرة عامة">SYSTEM OVERVIEW</div>
+        <div class="grid">
+          <div class="panel"><div class="stat-label" data-en="FIELD" data-ar="التخصص">FIELD</div><div class="stat-value pink">Cybersecurity</div><div class="stat-note">Information Technology</div></div>
+          <div class="panel"><div class="stat-label" data-en="FOCUS" data-ar="مجالات الاهتمام">FOCUS</div><div class="stat-value purple">SOC / Purple</div><div class="stat-note">Detection · Analysis · Defense</div></div>
+          <div class="panel"><div class="stat-label" data-en="CURRENT STATUS" data-ar="الحالة الحالية">CURRENT STATUS</div><div class="stat-value green">Student</div><div class="stat-note">Final academic semester</div></div>
+        </div>
+
+        <div class="section-title" data-en="QUICK ACCESS" data-ar="وصول سريع">QUICK ACCESS</div>
+        <div class="grid">
+          <div class="panel project" onclick="showSection('projects')" style="cursor:pointer">
+            <div class="file-icon">📁</div><h3>Projects</h3><p>Explore cybersecurity labs and practical work.</p><span class="project-code">OPEN DIRECTORY ↗</span>
+          </div>
+          <div class="panel project" onclick="showSection('skills')" style="cursor:pointer">
+            <div class="file-icon">⌘</div><h3>Tech Arsenal</h3><p>Tools, technologies, and technical areas.</p><span class="project-code">VIEW SKILLS ↗</span>
+          </div>
+          <div class="panel project" onclick="showSection('contact')" style="cursor:pointer">
+            <div class="file-icon">✉</div><h3>Contact</h3><p>Connect with me professionally.</p><span class="project-code">GET IN TOUCH ↗</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="page" hidden>
+        <div class="eyebrow">SYSTEM FILE / ABOUT_ME.TXT</div>
+        <h1 data-en="About <span>Me</span>" data-ar="نبذة <span>عني</span>">About <span>Me</span></h1>
+        <div class="two-col">
+          <div class="panel">
+            <div class="section-title">IDENTITY</div>
+            <p class="about-text" data-en="I'm an Information Technology student at the University of Tabuk, College of Computers and Information Technology, following the Cybersecurity track. I'm currently in my final semester and continuously developing my practical skills." data-ar="أنا طالبة تقنية معلومات في جامعة تبوك، كلية الحاسبات وتقنية المعلومات، مسار الأمن السيبراني. أدرس حالياً في الفصل الأخير، وأعمل على تطوير مهاراتي التقنية والعملية باستمرار.">I'm an Information Technology student at the University of Tabuk, College of Computers and Information Technology, following the Cybersecurity track. I'm currently in my final semester and continuously developing my practical skills.</p>
+          </div>
+          <div class="panel">
+            <div class="section-title">MINDSET</div>
+            <p class="about-text">Think like an attacker. Defend like a protector.</p>
+            <div class="tag-list"><span class="tag">Curiosity</span><span class="tag">Problem Solving</span><span class="tag">Continuous Learning</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="page" hidden>
+        <div class="eyebrow">SYSTEM DIRECTORY / TECH_ARSENAL</div>
+        <h1 data-en="Tech <span>Arsenal</span>" data-ar="المهارات <span>التقنية</span>">Tech <span>Arsenal</span></h1>
+        <p class="subtitle">Technical areas, tools, and technologies I'm exploring and developing.</p>
+        <div class="section-title">CYBERSECURITY</div>
+        <div class="grid">
+          <div class="panel"><h3 class="pink">SOC & Detection</h3><div class="tag-list"><span class="tag">SIEM</span><span class="tag">Log Analysis</span><span class="tag">Incident Response</span></div></div>
+          <div class="panel"><h3 class="purple">Network Security</h3><div class="tag-list"><span class="tag">TCP/IP</span><span class="tag">Wireshark</span><span class="tag">Networking</span></div></div>
+          <div class="panel"><h3 class="green">Identity & Directory</h3><div class="tag-list"><span class="tag">Active Directory</span><span class="tag">IAM</span><span class="tag">Windows</span></div></div>
+          <div class="panel"><h3 class="pink">Security Analysis</h3><div class="tag-list"><span class="tag">DFIR</span><span class="tag">Threat Analysis</span><span class="tag">MITRE ATT&CK</span></div></div>
+          <div class="panel"><h3 class="purple">Systems</h3><div class="tag-list"><span class="tag">Linux</span><span class="tag">Windows</span><span class="tag">Virtualization</span></div></div>
+          <div class="panel"><h3 class="green">Application Security</h3><div class="tag-list"><span class="tag">Web Security</span><span class="tag">OWASP</span><span class="tag">AppSec</span></div></div>
+        </div>
+      </section>
+
+      <section id="projects" class="page" hidden>
+        <div class="eyebrow">SYSTEM FILES / PROJECTS</div>
+        <h1 data-en="Featured <span>Projects</span>" data-ar="أبرز <span>المشاريع</span>">Featured <span>Projects</span></h1>
+        <p class="subtitle">Practical cybersecurity projects and hands-on labs.</p>
+        <div class="grid">
+          <div class="panel project">
+            <div class="project-top"><span class="file-icon">🛡️</span><span class="project-code">PROJECT_01</span></div>
+            <h3>AD Purple Team Lab</h3>
+            <p>Active Directory attack and defense lab focused on controlled attack simulations, event monitoring, log analysis, and detection opportunities.</p>
+            <span class="tag">Active Directory</span>
+          </div>
+          <div class="panel project">
+            <div class="project-top"><span class="file-icon">🔐</span><span class="project-code">PROJECT_02</span></div>
+            <h3>Cybersecurity Project 02</h3>
+            <p>Project details will be added here.</p>
+            <span class="tag">Cybersecurity</span>
+          </div>
+          <div class="panel project">
+            <div class="project-top"><span class="file-icon">💻</span><span class="project-code">PROJECT_03</span></div>
+            <h3>Cybersecurity Project 03</h3>
+            <p>Project details will be added here.</p>
+            <span class="tag">Cybersecurity</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="page" hidden>
+        <div class="eyebrow">SYSTEM LOG / ACHIEVEMENTS</div>
+        <h1 data-en="Achievements <span>Log</span>" data-ar="سجل <span>الإنجازات</span>">Achievements <span>Log</span></h1>
+        <div class="panel">
+          <div class="project-top"><span class="project-code">2026 / RIYADH</span><span class="tag">3RD PLACE</span></div>
+          <h3 style="font-size:19px">Riyadah AI Hackathon</h3>
+          <p class="about-text">Team: إتمام — Project: تمام (TAMAM)</p>
+          <p class="about-text">Developed an AI-powered concept for a property and owners' association platform, designed to analyze maintenance requests and suggest priorities.</p>
+          <div class="tag-list"><span class="tag">AI</span><span class="tag">Digital Solutions</span><span class="tag">Hackathon</span></div>
+        </div>
+      </section>
+
+      <section id="contact" class="page" hidden>
+        <div class="eyebrow">ESTABLISH CONNECTION / CONTACT</div>
+        <h1 data-en="Let's <span>Connect.</span>" data-ar="لنتواصل <span>معاً.</span>">Let's <span>Connect.</span></h1>
+        <div class="panel">
+          <p class="about-text">Interested in cybersecurity, collaboration, and new opportunities? Feel free to connect with me.</p>
+          <a class="contact-link" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank">↗ LINKEDIN PROFILE</a>
+          <p class="stat-note" style="margin-top:25px">LOCATION: SAUDI ARABIA</p>
+        </div>
+      </section>
+
+    </main>
   </div>
-</section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="wrap reveal">
-    <div class="heading">
-      <div class="number">06 / CONTACT</div>
-      <h2 data-en="Let's connect." data-ar="خلّنا نتواصل.">Let's connect.</h2>
-      <div class="subheading">OPEN TO PROFESSIONAL CONNECTIONS</div>
-    </div>
-
-    <div class="contactgrid">
-      <div class="panel">
-        <p class="contacttext"
-          data-en="Interested in cybersecurity, learning opportunities, and connecting with professionals in the technology field. Feel free to reach out."
-          data-ar="أهتم بالأمن السيبراني وفرص التعلم والتواصل مع المختصين في المجال التقني. يسعدني التواصل المهني.">
-          Interested in cybersecurity, learning opportunities, and connecting with professionals in the technology field. Feel free to reach out.
-        </p>
-      </div>
-
-      <div class="panel">
-        <a class="contactlink" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank" rel="noopener noreferrer">
-          <span>LINKEDIN</span><span>↗</span>
-        </a>
-        <a class="contactlink" href="#contact">
-          <span>EMAIL</span><span>ADD EMAIL ↗</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="wrap">
-  <span>© 2026 FAJR ALBALAWI</span>
-  <span>BUILT WITH CURIOSITY ✳</span>
-</footer>
+  <footer class="taskbar">
+    <div class="task-left"><span class="task-brand">FAJR OS</span><span>● SYSTEM READY</span></div>
+    <span>© 2026 FAJR ALBALAWI</span>
+  </footer>
+</div>
 
 <script>
-// LANGUAGE
-let language = "en";
-const languageButton = document.getElementById("language");
+let startedAt = null;
+let currentLang = "en";
 
-function changeLanguage(next) {
-  language = next;
-  document.documentElement.lang = next;
-  document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-en]").forEach(element => {
-    element.innerHTML = element.dataset[next];
-  });
-
-  languageButton.textContent = next === "en" ? "عربي" : "English";
+function startSystem(){
+  document.getElementById("boot").style.display="none";
+  document.getElementById("desktop").style.display="flex";
+  startedAt=Date.now();
 }
-
-languageButton.addEventListener("click", () => {
-  changeLanguage(language === "en" ? "ar" : "en");
+window.addEventListener("load",()=>{
+  setTimeout(()=>document.getElementById("progress").style.width="100%",200);
+  setTimeout(()=>document.getElementById("bootStatus").textContent="SYSTEM READY — WAITING FOR USER",1500);
 });
-
-// MOBILE NAVIGATION
-const menuButton = document.getElementById("menu");
-const navigation = document.getElementById("navlinks");
-
-menuButton.addEventListener("click", () => {
-  navigation.classList.toggle("open");
-});
-
-document.querySelectorAll(".navlinks a").forEach(link => {
-  link.addEventListener("click", () => navigation.classList.remove("open"));
-});
-
-// TERMINAL
-const output = document.getElementById("output");
-const commandInput = document.getElementById("command");
-const terminalForm = document.getElementById("terminalForm");
-
-const commands = {
-  help: `Available commands:
-
-help       Show available commands
-about      About Fajr
-skills     Technical areas
-projects   Cybersecurity projects
-hackathon  Achievement
-contact    LinkedIn
-clear      Clear terminal`,
-
-  about: `FAJR ALBALAWI
-Information Technology Student
-Cybersecurity Track
-University of Tabuk
-Final Semester`,
-
-  skills: `SECURITY
-SOC Operations
-SIEM
-Threat Detection
-Incident Response
-
-NETWORKING
-TCP/IP
-Wireshark
-Network Analysis
-
-SYSTEMS
-Active Directory
-Linux
-Windows Security`,
-
-  projects: `PROJECT 01
-AD Purple Team Lab
-Active Directory Attack & Defense
-
-PROJECT 02
-Cybersecurity Project 02
-
-PROJECT 03
-Cybersecurity Project 03`,
-
-  hackathon: `RIYADAH AI HACKATHON
-Project: TAMAM
-Team: إتمام
-Achievement: 3rd Place
-Track: Digital Services & Solutions`,
-
-  contact: `LinkedIn:
-linkedin.com/in/fajr-albalawi/`
-};
-
-terminalForm.addEventListener("submit", event => {
-  event.preventDefault();
-
-  const command = commandInput.value.trim().toLowerCase();
-  if (!command) return;
-
-  if (command === "clear") {
-    output.textContent = "Terminal cleared.\n";
-    commandInput.value = "";
-    return;
+function showSection(id,button){
+  document.querySelectorAll(".page").forEach(p=>p.hidden=true);
+  document.getElementById(id).hidden=false;
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+  else{
+    const match=[...document.querySelectorAll(".nav-btn")].find(b=>b.getAttribute("onclick").includes("'"+id+"'"));
+    if(match)match.classList.add("active");
   }
-
-  const response = commands[command] ||
-    `Command not found: ${command}\nType help to see available commands.`;
-
-  output.textContent += `\nvisitor@fajr:~$ ${command}\n${response}\n`;
-  output.scrollTop = output.scrollHeight;
-  commandInput.value = "";
-});
-
-// REVEAL ON SCROLL
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, {threshold:.12});
-
-document.querySelectorAll(".reveal").forEach(element => {
-  revealObserver.observe(element);
-});
-
-// INTERACTIVE NETWORK BACKGROUND
-const canvas = document.getElementById("network");
-const ctx = canvas.getContext("2d");
-
-let width, height, particles = [];
-
-const pointer = {x:-1000,y:-1000};
-
-function resize() {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
-
-  const count = Math.min(90, Math.floor(width * height / 15000));
-
-  particles = Array.from({length:count}, () => ({
-    x:Math.random()*width,
-    y:Math.random()*height,
-    vx:(Math.random()-.5)*.3,
-    vy:(Math.random()-.5)*.3,
-    radius:Math.random()*1.4+.5
-  }));
+  document.getElementById("mainContent").scrollTop=0;
 }
-
-window.addEventListener("resize", resize);
-
-window.addEventListener("pointermove", event => {
-  pointer.x = event.clientX;
-  pointer.y = event.clientY;
-}, {passive:true});
-
-window.addEventListener("pointerleave", () => {
-  pointer.x = -1000;
-  pointer.y = -1000;
-});
-
-resize();
-
-function draw() {
-  ctx.clearRect(0,0,width,height);
-
-  particles.forEach(p => {
-    const dx = pointer.x-p.x;
-    const dy = pointer.y-p.y;
-    const distance = Math.hypot(dx,dy);
-
-    if (distance < 150) {
-      p.vx += dx*.000012;
-      p.vy += dy*.000012;
-    }
-
-    p.x += p.vx;
-    p.y += p.vy;
-
-    p.vx *= .995;
-    p.vy *= .995;
-
-    if (p.x < 0 || p.x > width) p.vx *= -1;
-    if (p.y < 0 || p.y > height) p.vy *= -1;
-
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
-    ctx.fillStyle = "rgba(226,177,255,.75)";
-    ctx.fill();
+function toggleLang(){
+  currentLang=currentLang==="en"?"ar":"en";
+  document.documentElement.lang=currentLang;
+  document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+  document.getElementById("langButton").textContent=currentLang==="en"?"عربي":"English";
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    el.innerHTML=el.getAttribute("data-"+currentLang);
   });
-
-  for (let i=0;i<particles.length;i++) {
-    for (let j=i+1;j<particles.length;j++) {
-      const a=particles[i], b=particles[j];
-      const d=Math.hypot(a.x-b.x,a.y-b.y);
-
-      if (d<115) {
-        ctx.beginPath();
-        ctx.moveTo(a.x,a.y);
-        ctx.lineTo(b.x,b.y);
-        ctx.strokeStyle=`rgba(185,126,255,${(1-d/115)*.2})`;
-        ctx.lineWidth=.7;
-        ctx.stroke();
-      }
-    }
+}
+function updateClock(){
+  const now=new Date();
+  document.getElementById("clock").textContent=now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+  if(startedAt){
+    let s=Math.floor((Date.now()-startedAt)/1000);
+    const h=String(Math.floor(s/3600)).padStart(2,"0");
+    const m=String(Math.floor((s%3600)/60)).padStart(2,"0");
+    const sec=String(s%60).padStart(2,"0");
+    document.getElementById("uptime").textContent=`${h}:${m}:${sec}`;
   }
-
-  requestAnimationFrame(draw);
 }
-
-draw();
+setInterval(updateClock,1000);
+updateClock();
 </script>
-
 </body>
 </html>
