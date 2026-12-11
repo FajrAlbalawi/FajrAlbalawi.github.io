@@ -4,771 +4,394 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090711">
-<title>Fajr Albalawi | Cybersecurity Portfolio</title>
-<meta name="description" content="Fajr Albalawi — Cybersecurity portfolio, technical projects, and security interests.">
+<title>FAJR OS | Cybersecurity Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#090711;--panel:#141020;--panel2:#1b1429;
-  --pink:#ed8bd2;--purple:#a78bfa;--text:#f5f0fa;
-  --muted:#aaa0b8;--line:#342744;--green:#8be9b0;
+ --bg:#080811;--panel:#12121f;--panel2:#191829;
+ --pink:#f18acb;--purple:#a78bfa;--white:#f8f5fc;
+ --muted:#9692a8;--line:#302b40;--green:#8ee6bd;
+ --mono:"DM Mono",monospace;--font:"Manrope",sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Segoe UI,Arial,sans-serif;
-  overflow-x:hidden;
-}
-button,a{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
+body{margin:0;background:var(--bg);color:var(--white);font-family:var(--font);overflow:hidden}
+button{font:inherit;cursor:pointer}
 .hidden{display:none!important}
 #boot{
-  position:fixed;inset:0;z-index:1000;background:#080610;
-  display:flex;align-items:center;justify-content:center;padding:24px;
+ position:fixed;inset:0;z-index:100;background:#070710;
+ display:flex;align-items:center;justify-content:center;padding:25px;
 }
-.bootbox{width:min(520px,100%);text-align:center}
-.logo{
-  font-size:clamp(42px,9vw,72px);font-weight:900;
-  letter-spacing:5px;
-  background:linear-gradient(90deg,var(--pink),var(--purple));
-  -webkit-background-clip:text;color:transparent;
+.boot-wrap{width:min(570px,100%)}
+.boot-top{display:flex;justify-content:space-between;color:#77738c;font:10px var(--mono);letter-spacing:1px}
+.boot-center{text-align:center;margin:65px 0 55px}
+.boot-logo{
+ font:800 clamp(48px,12vw,82px) var(--font);
+ letter-spacing:-5px;
+ background:linear-gradient(100deg,#fff,var(--pink),var(--purple));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.boot-sub{color:var(--muted);letter-spacing:4px;font-size:11px}
-.boot-log{
-  text-align:left;margin:35px 0 15px;padding:18px;
-  border:1px solid var(--line);border-radius:12px;
-  background:#100c19;color:#b8a9c8;font:12px monospace;
-  min-height:125px;line-height:2;
+.boot-sub{font:10px var(--mono);letter-spacing:4px;color:#8d849e;margin-top:12px}
+.boot-symbol{font-size:28px;color:var(--pink);margin-bottom:18px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.9)}}
+.boot-terminal{
+ min-height:95px;font:11px/2 var(--mono);color:#aaa4ba;
+ border-left:2px solid var(--purple);padding-left:15px;margin-bottom:22px
 }
-.progress{height:5px;background:#292033;border-radius:20px;overflow:hidden}
-.progress span{
-  display:block;width:0;height:100%;
-  background:linear-gradient(90deg,var(--pink),var(--purple));
-  transition:width .12s;
+.boot-terminal span{color:var(--green)}
+.progress-info{display:flex;justify-content:space-between;font:10px var(--mono);color:#a29bb1;margin-bottom:9px}
+.progress-track{height:3px;background:#272337;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .15s}
+.boot-bottom{display:flex;justify-content:space-between;margin-top:35px;color:#605b70;font:9px var(--mono)}
+.enter{
+ display:block;margin:30px auto 0;padding:14px 30px;
+ background:linear-gradient(100deg,var(--pink),var(--purple));
+ border:0;border-radius:5px;color:#160f20;font:700 11px var(--mono);
+ letter-spacing:1px;opacity:0;pointer-events:none;transform:translateY(8px);transition:.4s
 }
-#bootButton{
-  margin-top:25px;padding:13px 30px;border:1px solid var(--pink);
-  background:transparent;color:var(--pink);border-radius:8px;
-  letter-spacing:2px;font-weight:700;
-}
-#bootButton:hover{background:var(--pink);color:#160c1a}
-#desktop{min-height:100vh;position:relative;overflow:hidden}
-#desktop:before{
-  content:"";position:fixed;inset:0;pointer-events:none;
-  background:
-  radial-gradient(circle at 15% 20%,#8c3e8a22,transparent 30%),
-  radial-gradient(circle at 85% 70%,#6245a522,transparent 32%);
-}
+.enter.ready{opacity:1;pointer-events:auto;transform:translateY(0)}
+#desktop{height:100dvh;position:relative;display:flex;flex-direction:column;background:
+ radial-gradient(ellipse at 15% 20%,#aa6bc51c,transparent 40%),
+ radial-gradient(ellipse at 85% 80%,#e984bd12,transparent 40%),#090914}
 .topbar{
-  height:58px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 5%;border-bottom:1px solid #ffffff12;
-  background:#0c0914dd;position:sticky;top:0;z-index:30;
-  backdrop-filter:blur(15px);
+ height:43px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+ padding:0 20px;background:#0a0a13d9;border-bottom:1px solid var(--line);
+ font:10px var(--mono);color:#aaa4ba;z-index:3
 }
-.brand{font-weight:900;letter-spacing:2px;color:var(--pink)}
-.status{font-size:11px;color:var(--green);letter-spacing:1px}
-.top-actions{display:flex;gap:9px;align-items:center}
-.smallbtn{
-  background:#171020;border:1px solid var(--line);color:var(--text);
-  padding:8px 12px;border-radius:7px;font-size:12px;
+.topbrand{color:white;font-weight:bold;letter-spacing:1px}
+.topbrand span{color:var(--pink)}
+.top-right{display:flex;align-items:center;gap:16px}
+.online{color:var(--green)}
+.desktop-area{flex:1;position:relative;padding:35px 38px;overflow:auto}
+.desktop-heading{font:10px var(--mono);color:#817b96;letter-spacing:2px}
+.desktop-title{font-size:clamp(26px,4vw,43px);font-weight:800;letter-spacing:-2px;margin:10px 0 5px}
+.desktop-title span{color:var(--pink)}
+.desktop-hint{font-size:11px;color:var(--muted)}
+.icons{
+ display:grid;grid-template-columns:repeat(3,105px);gap:24px;
+ margin-top:65px;width:max-content;max-width:100%
 }
-.smallbtn:hover{border-color:var(--pink);color:var(--pink)}
-main{width:min(1160px,91%);margin:auto;padding:38px 0 90px}
-.hero{
-  min-height:310px;display:grid;grid-template-columns:1.4fr .8fr;
-  gap:35px;align-items:center;padding:35px 0 25px;
+.desktop-icon{
+ width:105px;min-height:105px;border:1px solid transparent;
+ background:transparent;color:white;border-radius:9px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+ transition:.2s
 }
-.eyebrow{color:var(--pink);letter-spacing:3px;font-size:11px;font-weight:700}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.04;margin:15px 0}
-.gradient{
-  background:linear-gradient(90deg,var(--pink),var(--purple));
-  -webkit-background-clip:text;color:transparent;
+.desktop-icon:hover{background:#ffffff0b;border-color:#b18acb55;transform:translateY(-3px)}
+.icon-box{
+ width:51px;height:51px;border-radius:13px;
+ display:grid;place-items:center;font-size:23px;
+ background:linear-gradient(145deg,#30213e,#17172b);
+ border:1px solid #70517d77;box-shadow:0 7px 30px #0004
 }
-.hero p{color:var(--muted);line-height:1.8;max-width:650px}
-.hero-card{
-  border:1px solid var(--line);border-radius:16px;padding:22px;
-  background:linear-gradient(145deg,#21152b,#100d19);
-  box-shadow:0 20px 70px #0005;
+.desktop-icon span:last-child{font:10px var(--mono);color:#d2cbdc}
+.desktop-note{
+ position:absolute;right:38px;bottom:35px;text-align:right;
+ color:#746e84;font:9px/2 var(--mono)
 }
-.hero-card .big{font:13px monospace;color:var(--green);line-height:2}
-.hero-card .prompt{color:var(--pink)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.primary,.secondary{
-  border-radius:8px;padding:12px 17px;font-weight:700;
-  display:inline-flex;align-items:center;gap:9px;
-}
-.primary{background:linear-gradient(100deg,var(--pink),var(--purple));color:#160c1a;border:0}
-.secondary{border:1px solid var(--line);background:#171020;color:var(--text)}
-.secondary:hover{border-color:var(--pink)}
-.cv-icon{
-  width:19px;height:23px;background:#fff;color:#171020;
-  border-radius:3px;display:inline-flex;align-items:center;
-  justify-content:center;font-size:11px;font-weight:900;
-}
-.section{padding:45px 0 10px}
-.section-head{margin-bottom:22px}
-.kicker{font-size:10px;color:var(--pink);letter-spacing:3px;font-weight:800}
-h2{font-size:clamp(25px,4vw,37px);margin:8px 0}
-.sub{color:var(--muted);line-height:1.7;max-width:760px;font-size:14px}
-.terminal{
-  border:1px solid #4a3157;border-radius:14px;overflow:hidden;
-  background:#0c0a12;box-shadow:0 15px 55px #0005;
-}
-.term-head{
-  padding:12px 16px;background:#191322;display:flex;
-  justify-content:space-between;align-items:center;
-  border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)
-}
-.dots{display:flex;gap:6px}
-.dots i{width:9px;height:9px;border-radius:50%;background:#ed8b8b}
-.dots i:nth-child(2){background:#e9c77d}
-.dots i:nth-child(3){background:#8be9b0}
-.term-output{
-  padding:17px 18px;height:210px;overflow:auto;
-  font:13px/1.8 monospace;color:#cfc4da;white-space:pre-wrap;
-}
-.term-line{color:var(--green)}
-.term-inputrow{
-  border-top:1px solid #ffffff12;display:flex;align-items:center;
-  padding:12px 16px;gap:10px;font:13px monospace;
-}
-.term-inputrow span{color:var(--pink)}
-#terminalInput{
-  flex:1;background:transparent;border:0;outline:0;color:white;
-  font:inherit;min-width:0;
-}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{
-  background:linear-gradient(145deg,#191324,#100d18);
-  border:1px solid var(--line);border-radius:13px;padding:20px;
-  transition:.25s;position:relative;overflow:hidden;
-}
-.card:hover{transform:translateY(-5px);border-color:#bd79c9;box-shadow:0 14px 40px #0005}
-.card .num{font:12px monospace;color:var(--pink)}
-.card h3{font-size:17px;line-height:1.4;margin:12px 0}
-.card p{color:var(--muted);font-size:13px;line-height:1.7}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}
-.tag{
-  font-size:10px;color:#d9c7e7;background:#281c34;
-  border:1px solid #493354;border-radius:5px;padding:5px 7px;
-}
-.card button{
-  margin-top:17px;border:0;background:transparent;color:var(--pink);
-  padding:0;font-weight:700;font-size:12px;
-}
-.project-card{min-height:290px}
-.project-card:after{
-  content:"";position:absolute;width:160px;height:160px;
-  border-radius:50%;right:-80px;top:-90px;
-  background:#c47bce12;pointer-events:none;
-}
-.project-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.project-status{
-  font-size:9px;letter-spacing:1px;padding:5px 7px;
-  border:1px solid #80622f;color:#f0c982;border-radius:5px;
-}
-.skill-grid{grid-template-columns:repeat(3,1fr)}
-.skill-card h3{color:var(--pink)}
-.skill-card ul,.detail ul{padding-left:18px;color:#c8bdcf;line-height:1.9;font-size:13px}
-.skill-card li{padding-left:2px}
-.cert-grid{grid-template-columns:repeat(3,1fr)}
-.cert-card{min-height:125px}
-.cert-card .symbol{font-size:24px;color:var(--pink)}
-.cert-card h3{font-size:14px}
-.cert-card p{font-size:11px}
-.achievement{
-  border:1px solid #694e70;border-radius:16px;padding:27px;
-  background:linear-gradient(120deg,#24152b,#141020);
-  display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
-}
-.achievement .award{font-size:55px}
-.achievement p{color:var(--muted);line-height:1.8;font-size:14px}
-.about-box{
-  padding:25px;border:1px solid var(--line);border-radius:14px;
-  background:#151020;color:#c9bed1;line-height:1.9;font-size:14px;
-}
-.contact-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-footer{
-  border-top:1px solid #ffffff12;text-align:center;padding:25px;
-  color:#756b81;font-size:11px;letter-spacing:1px
-}
-.modal{
-  position:fixed;inset:0;background:#05030bd9;z-index:100;
-  display:none;align-items:center;justify-content:center;padding:18px;
-  backdrop-filter:blur(8px);
-}
-.modal.show{display:flex}
 .window{
-  width:min(780px,100%);max-height:85vh;overflow:auto;
-  border:1px solid #755180;border-radius:13px;background:#100c18;
-  box-shadow:0 20px 90px #000a;
+ position:absolute;z-index:5;left:50%;top:50%;
+ transform:translate(-50%,-50%);width:min(760px,calc(100% - 35px));
+ max-height:calc(100% - 35px);background:#11111e;
+ border:1px solid #55405f;border-radius:10px;
+ box-shadow:0 25px 100px #000a;display:flex;flex-direction:column;
+ animation:openWindow .2s ease
 }
+@keyframes openWindow{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
 .window-head{
-  position:sticky;top:0;background:#1b1425;padding:14px 18px;
-  display:flex;justify-content:space-between;align-items:center;
-  border-bottom:1px solid var(--line);z-index:2;
+ height:43px;flex-shrink:0;background:#191727;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+ font:10px var(--mono);color:#c9c0d4
 }
-.window-head strong{font-size:13px;color:var(--pink)}
-.close{
-  border:1px solid var(--line);background:transparent;color:white;
-  border-radius:6px;padding:5px 10px;
+.window-controls{display:flex;align-items:center;gap:7px}
+.window-controls button{
+ width:11px;height:11px;border-radius:50%;border:0;padding:0;background:#51495c
 }
-.detail{padding:24px}
-.detail h2{font-size:24px}
-.detail h3{color:var(--pink);font-size:14px;margin-top:24px}
-.detail p{color:#c8bdcf;line-height:1.8;font-size:14px}
-.detail .tags{margin-bottom:20px}
-.lang-ar{direction:rtl;text-align:right}
-.lang-ar .skill-card ul,.lang-ar .detail ul{padding-left:0;padding-right:18px}
-@media(max-width:800px){
-  .hero{grid-template-columns:1fr;padding-top:25px}
-  .grid,.skill-grid,.cert-grid{grid-template-columns:repeat(2,1fr)}
+.window-controls button:last-child{background:#e987b9}
+.window-body{padding:clamp(17px,4vw,30px);overflow:auto}
+.window-kicker{font:10px var(--mono);color:var(--pink);letter-spacing:1.5px}
+.window-body h2{font-size:clamp(25px,5vw,39px);letter-spacing:-1.5px;margin:12px 0}
+.window-body p{font-size:12px;line-height:2;color:#b5afc2}
+.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:20px}
+.mini-card{padding:16px;background:#191827;border:1px solid var(--line);border-radius:7px}
+.mini-card h3{font-size:12px;margin:0 0 8px;color:var(--pink)}
+.mini-card p{font-size:10px;margin:0}
+.tag-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag{padding:7px 9px;border:1px solid #574361;border-radius:4px;color:#d8b7e6;font:9px var(--mono)}
+.project-list{display:grid;gap:12px;margin-top:20px}
+.project-card{padding:17px;background:#191827;border:1px solid var(--line);border-radius:7px}
+.project-meta{display:flex;justify-content:space-between;color:var(--pink);font:9px var(--mono)}
+.project-card h3{font-size:15px;margin:13px 0 6px}
+.project-card p{font-size:10px;margin:0}
+.award-number{font-size:60px;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--pink)}
+.contact-link{
+ display:inline-block;padding:12px 17px;background:linear-gradient(100deg,var(--pink),var(--purple));
+ border-radius:5px;color:#160f20;font:700 10px var(--mono);margin-top:15px
 }
-@media(max-width:540px){
-  .topbar{padding:0 4%}
-  .status{display:none}
-  main{width:91%}
-  .grid,.skill-grid,.cert-grid{grid-template-columns:1fr}
-  .achievement{grid-template-columns:1fr}
-  .achievement .award{display:none}
-  .hero{min-height:auto}
-  .top-actions{gap:5px}
-  .smallbtn{padding:7px 9px}
+.taskbar{
+ height:48px;flex-shrink:0;background:#0c0b16ed;border-top:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:4
+}
+.task-left{display:flex;gap:12px;align-items:center}
+.task-start{
+ background:#211a30;border:1px solid #594267;color:var(--pink);
+ padding:7px 12px;border-radius:5px;font:10px var(--mono)
+}
+.task-text{font:9px var(--mono);color:var(--muted)}
+.task-clock{font:10px var(--mono);color:#c7bed1}
+#particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+@media(max-width:600px){
+ .desktop-area{padding:25px 15px}
+ .icons{grid-template-columns:repeat(3,minmax(75px,1fr));gap:8px;margin-top:45px;width:100%}
+ .desktop-icon{width:auto;min-height:95px}
+ .icon-box{width:45px;height:45px}
+ .desktop-note{display:none}
+ .topbar{padding:0 10px}.top-right{gap:8px;font-size:9px}
+ .mini-grid{grid-template-columns:1fr}
+ .window{width:calc(100% - 20px)}
+ .boot-bottom{font-size:8px}
 }
 </style>
 </head>
 <body>
 
+<!-- BOOT SCREEN -->
 <div id="boot">
-  <div class="bootbox">
-    <div class="logo">FAJR OS</div>
-    <div class="boot-sub">CYBERSECURITY PORTFOLIO SYSTEM</div>
-    <div class="boot-log" id="bootLog">
-      <div>[ OK ] Initializing FAJR environment...</div>
-    </div>
-    <div class="progress"><span id="progressBar"></span></div>
-    <button id="bootButton" class="hidden" onclick="enterSystem()">ENTER SYSTEM →</button>
+ <div class="boot-wrap">
+  <div class="boot-top"><span>FAJR SYSTEMS</span><span>VERSION 2.6.12</span></div>
+  <div class="boot-center">
+   <div class="boot-symbol">⌬</div>
+   <div class="boot-logo">FAJR OS</div>
+   <div class="boot-sub">CYBERSECURITY PORTFOLIO</div>
   </div>
+  <div class="boot-terminal" id="bootLog">
+   <div><span>[ OK ]</span> Initializing system...</div>
+  </div>
+  <div class="progress-info"><span id="progressLabel">SYSTEM INITIALIZATION</span><span id="percent">0%</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <button class="enter" id="enterBtn" onclick="enterDesktop()">ENTER SYSTEM&nbsp; ↗</button>
+  <div class="boot-bottom"><span>SECURE SESSION</span><span>FAJR ALBALAWI © 2026</span></div>
+ </div>
 </div>
 
+<!-- DESKTOP -->
 <div id="desktop" class="hidden">
-  <header class="topbar">
-    <div class="brand">FAJR OS</div>
-    <div class="status">● SYSTEM ONLINE</div>
-    <div class="top-actions">
-      <span id="clock" style="font:11px monospace;color:#aaa"></span>
-      <button class="smallbtn" onclick="toggleLanguage()" id="langButton">العربية</button>
-    </div>
-  </header>
+ <canvas id="particles"></canvas>
+ <header class="topbar">
+  <div class="topbrand">FAJR <span>OS</span></div>
+  <div class="top-right"><span class="online">● SYSTEM ONLINE</span><span id="clock">00:00</span><button onclick="toggleLang()" style="background:none;border:1px solid #393044;color:white;padding:5px 9px;border-radius:4px;font-size:10px" id="langBtn">عربي</button></div>
+ </header>
 
-  <main id="mainContent">
-    <section class="hero">
-      <div>
-        <div class="eyebrow" data-en="CYBERSECURITY • INFORMATION TECHNOLOGY" data-ar="الأمن السيبراني • تقنية المعلومات">CYBERSECURITY • INFORMATION TECHNOLOGY</div>
-        <h1>Think like an attacker.<br><span class="gradient">Defend like a protector.</span></h1>
-        <p data-en="Exploring security from both sides: understanding attack techniques, analyzing system behavior, and building stronger detection and defense capabilities."
-           data-ar="أستكشف الأمن السيبراني من الجانبين: فهم أساليب الهجوم، وتحليل سلوك الأنظمة، وتطوير قدرات الكشف والدفاع.">
-          Exploring security from both sides: understanding attack techniques, analyzing system behavior, and building stronger detection and defense capabilities.
-        </p>
-        <div class="actions">
-          <a class="primary" href="mailto:ffajr435s@gmail.com">✉ Email Me</a>
-          <a class="secondary" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank">in LinkedIn</a>
-          <button class="secondary" onclick="showCV()"><span class="cv-icon">PDF</span> Download CV</button>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="big">
-          <div class="prompt">fajr@security:~$ whoami</div>
-          <div>Fajr Albalawi</div>
-          <div class="prompt">fajr@security:~$ focus</div>
-          <div>Cybersecurity | Purple Team</div>
-          <div class="prompt">fajr@security:~$ interests</div>
-          <div>AD Security · SIEM · DFIR · AppSec</div>
-          <div class="prompt">fajr@security:~$ status</div>
-          <div>Building. Learning. Analyzing. Defending.</div>
-        </div>
-      </div>
-    </section>
+ <main class="desktop-area">
+  <div class="desktop-heading">PERSONAL WORKSPACE / USER FAJR</div>
+  <div class="desktop-title">Welcome to <span>my space.</span></div>
+  <div class="desktop-hint" id="desktopHint">Select an icon to explore my portfolio.</div>
 
-    <section class="section" id="terminal">
-      <div class="section-head">
-        <div class="kicker">INTERACTIVE ENVIRONMENT</div>
-        <h2>Security Terminal<span class="gradient">_</span></h2>
-        <p class="sub" data-en="Explore this portfolio through the command line. Type help to discover available commands."
-           data-ar="استكشف هذا البورتفوليو عبر سطر الأوامر. اكتب help لمعرفة الأوامر المتاحة.">
-          Explore this portfolio through the command line. Type help to discover available commands.
-        </p>
-      </div>
-      <div class="terminal">
-        <div class="term-head">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span>fajr@security — bash</span>
-          <span>LOCAL SESSION</span>
-        </div>
-        <div class="term-output" id="termOutput">
-          <div>FAJR SECURITY TERMINAL [Version 1.0]</div>
-          <div>Type <span class="term-line">help</span> to list available commands.</div>
-          <br>
-          <div class="term-line">fajr@security:~$</div>
-        </div>
-        <form class="term-inputrow" id="termForm">
-          <span>fajr@security:~$</span>
-          <input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="Type a command..." aria-label="Terminal command">
-        </form>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="section-head">
-        <div class="kicker">01 / TECHNICAL WORK</div>
-        <h2>Featured <span class="gradient">Projects</span></h2>
-        <p class="sub" data-en="Three connected security projects exploring identity security, threat detection, incident response, and web application testing."
-           data-ar="ثلاثة مشاريع مترابطة تستكشف أمن الهويات، واكتشاف التهديدات، والاستجابة للحوادث، واختبار تطبيقات الويب.">
-          Three connected security projects exploring identity security, threat detection, incident response, and web application testing.
-        </p>
-      </div>
-      <div class="grid">
-        <article class="card project-card">
-          <div class="project-top"><span class="num">PROJECT 01 / PURPLE TEAM</span><span class="project-status">PLANNED</span></div>
-          <h3>Enterprise Active Directory Security Assessment & Attack Detection</h3>
-          <p>Assessing Active Directory security through controlled lab simulations, event analysis, and defensive detection engineering.</p>
-          <div class="tags"><span class="tag">Active Directory</span><span class="tag">Kerberos</span><span class="tag">Sysmon</span><span class="tag">Wazuh</span><span class="tag">MITRE ATT&CK</span></div>
-          <button onclick="openProject(0)">EXPLORE PROJECT →</button>
-        </article>
-        <article class="card project-card">
-          <div class="project-top"><span class="num">PROJECT 02 / BLUE TEAM</span><span class="project-status">PLANNED</span></div>
-          <h3>SIEM-Based Threat Detection, Detection Engineering & Incident Response</h3>
-          <p>Building centralized security monitoring, custom detection use cases, alert triage, and incident investigation workflows.</p>
-          <div class="tags"><span class="tag">Wazuh</span><span class="tag">Sysmon</span><span class="tag">Suricata</span><span class="tag">Sigma</span><span class="tag">DFIR</span></div>
-          <button onclick="openProject(1)">EXPLORE PROJECT →</button>
-        </article>
-        <article class="card project-card">
-          <div class="project-top"><span class="num">PROJECT 03 / RED TEAM</span><span class="project-status">PLANNED</span></div>
-          <h3>Web Application Security Assessment & Penetration Testing</h3>
-          <p>Assessing web application security, validating vulnerabilities, documenting technical evidence, and verifying remediation.</p>
-          <div class="tags"><span class="tag">Burp Suite</span><span class="tag">OWASP</span><span class="tag">ZAP</span><span class="tag">Juice Shop</span><span class="tag">Nmap</span></div>
-          <button onclick="openProject(2)">EXPLORE PROJECT →</button>
-        </article>
-      </div>
-      <p class="sub" style="font-size:11px;margin-top:15px" data-en="Project status is Planned. Tools and activities describe the proposed implementation scope, not completed results."
-         data-ar="حالة المشاريع: مخطط للتنفيذ. الأدوات والأنشطة تمثل خطة التنفيذ وليست نتائج منجزة.">
-        Project status is Planned. Tools and activities describe the proposed implementation scope, not completed results.
-      </p>
-    </section>
-
-    <section class="section" id="skills">
-      <div class="section-head">
-        <div class="kicker">02 / TECHNICAL CAPABILITIES</div>
-        <h2>Technical <span class="gradient">Arsenal</span></h2>
-        <p class="sub">Technical knowledge and areas of practical exploration across systems, networks, and cybersecurity.</p>
-      </div>
-      <div class="grid skill-grid">
-        <article class="card skill-card">
-          <h3>⌁ Networking & Network Security</h3>
-          <ul>
-            <li>TCP/IP and OSI models</li><li>IPv4 addressing and subnetting fundamentals</li>
-            <li>TCP and UDP protocols</li><li>DNS, DHCP, HTTP and HTTPS</li>
-            <li>Ports, network services and protocols</li><li>Network traffic analysis with Wireshark</li>
-          </ul>
-        </article>
-        <article class="card skill-card">
-          <h3>▣ Operating Systems & Linux</h3>
-          <ul>
-            <li>Linux command-line navigation</li><li>File and directory management</li>
-            <li>Users, permissions and processes fundamentals</li><li>Windows OS fundamentals</li>
-            <li>Virtualization with VMware</li><li>System administration concepts</li>
-          </ul>
-        </article>
-        <article class="card skill-card">
-          <h3>◈ Cybersecurity Fundamentals</h3>
-          <ul>
-            <li>Security principles and threat awareness</li><li>Common attack techniques</li>
-            <li>Vulnerability and risk concepts</li><li>Security controls and defense in depth</li>
-            <li>Identity and Access Management fundamentals</li>
-          </ul>
-        </article>
-        <article class="card skill-card">
-          <h3>▤ Active Directory & IAM</h3>
-          <ul>
-            <li>Active Directory and domain concepts</li><li>Users, groups and service accounts</li>
-            <li>Authentication and authorization</li><li>Group Policy fundamentals</li>
-            <li>Active Directory security scenarios</li>
-          </ul>
-        </article>
-        <article class="card skill-card">
-          <h3>⌖ SOC, SIEM & DFIR</h3>
-          <ul>
-            <li>Security event and log analysis</li><li>SIEM fundamentals</li>
-            <li>Threat detection concepts</li><li>Alert triage and investigation</li>
-            <li>Incident response lifecycle</li><li>MITRE ATT&CK framework</li>
-          </ul>
-        </article>
-        <article class="card skill-card">
-          <h3>⌘ Application Security</h3>
-          <ul>
-            <li>HTTP requests and responses</li><li>OWASP Top 10 awareness</li>
-            <li>Authentication and session security</li><li>Access control concepts</li>
-            <li>Common web vulnerability concepts</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="certifications">
-      <div class="section-head">
-        <div class="kicker">03 / PROFESSIONAL DEVELOPMENT</div>
-        <h2>Certifications & <span class="gradient">Training</span></h2>
-        <p class="sub">Professional certification track and cybersecurity training.</p>
-      </div>
-      <h3 style="font-size:14px;color:var(--pink);margin:20px 0 13px">Professional Certification Track</h3>
-      <div class="grid cert-grid">
-        <article class="card cert-card"><div class="symbol">◈</div><h3>CompTIA Security+</h3><p>Cybersecurity certification track</p></article>
-        <article class="card cert-card"><div class="symbol">⌘</div><h3>eJPT</h3><p>Junior Penetration Tester</p></article>
-        <article class="card cert-card"><div class="symbol">▣</div><h3>Blue Team Level 1 (BTL1)</h3><p>Blue Team certification track</p></article>
-      </div>
-      <h3 style="font-size:14px;color:var(--pink);margin:28px 0 13px">Training Certificates</h3>
-      <div class="grid cert-grid">
-        <article class="card cert-card"><div class="symbol">◉</div><h3>Introduction to Cybersecurity</h3><p>Cisco Networking Academy</p></article>
-        <article class="card cert-card"><div class="symbol">◉</div><h3>Cybersecurity Fundamentals</h3><p>IBM</p></article>
-        <article class="card cert-card"><div class="symbol">⌁</div><h3>CompTIA Network+</h3><p>Networking training</p></article>
-        <article class="card cert-card"><div class="symbol">▣</div><h3>CompTIA Linux+</h3><p>Linux training</p></article>
-        <article class="card cert-card"><div class="symbol">◈</div><h3>CompTIA Security+</h3><p>Cybersecurity training</p></article>
-        <article class="card cert-card"><div class="symbol">⌖</div><h3>Blue Team Level 1 (BTL1)</h3><p>Defensive security training</p></article>
-        <article class="card cert-card"><div class="symbol">⌘</div><h3>eJPT</h3><p>Penetration testing training</p></article>
-      </div>
-      <p class="sub" style="font-size:11px;margin-top:14px">Professional certification track is presented separately from training certificates. Update the status of each credential when the relevant exam or course is completed.</p>
-    </section>
-
-    <section class="section" id="achievement">
-      <div class="section-head">
-        <div class="kicker">04 / RECOGNITION</div>
-        <h2>Achievement</h2>
-      </div>
-      <div class="achievement">
-        <div>
-          <div class="kicker">RIYADAH AI HACKATHON · 2026</div>
-          <h2>Third Place — <span class="gradient">TAMAM</span></h2>
-          <p>Part of Team إتمام, developing TAMAM: an AI-powered platform for property and owners' associations. The platform analyzes maintenance requests and helps suggest priorities.</p>
-          <div class="tags"><span class="tag">3rd Place</span><span class="tag">Digital Services & Solutions</span><span class="tag">Team إتمام</span></div>
-        </div>
-        <div class="award">🏆</div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="section-head">
-        <div class="kicker">05 / PROFILE</div>
-        <h2>About <span class="gradient">Me</span></h2>
-      </div>
-      <div class="about-box">
-        I am focused on cybersecurity and information technology, with a strong interest in understanding how systems, networks, and identities can be compromised — and how security threats can be detected, investigated, and addressed.
-        <br><br>
-        My technical interests span Active Directory security, threat detection, SIEM, incident response, digital forensics, network security, and web application assessment.
-        <br><br>
-        I approach cybersecurity through continuous learning, structured technical exploration, and a mindset that connects attack techniques with defensive strategies.
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="section-head">
-        <div class="kicker">06 / LET'S CONNECT</div>
-        <h2>Contact <span class="gradient">Me</span></h2>
-        <p class="sub">For professional opportunities, technical discussions, and collaboration.</p>
-      </div>
-      <div class="contact-row">
-        <a class="primary" href="mailto:ffajr435s@gmail.com">✉ ffajr435s@gmail.com</a>
-        <a class="secondary" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank">LinkedIn Profile ↗</a>
-        <button class="secondary" onclick="showCV()"><span class="cv-icon">PDF</span> Download CV</button>
-      </div>
-    </section>
-  </main>
-  <footer>FAJR OS · CYBERSECURITY PORTFOLIO · THINK • ANALYZE • DEFEND</footer>
-</div>
-
-<div class="modal" id="projectModal" onclick="if(event.target===this)closeProject()">
-  <div class="window">
-    <div class="window-head"><strong id="modalTitle">PROJECT DETAILS</strong><button class="close" onclick="closeProject()">✕</button></div>
-    <div class="detail" id="modalBody"></div>
+  <div class="icons">
+   <button class="desktop-icon" onclick="openWindow('about')">
+    <span class="icon-box">◎</span><span data-en="About Me" data-ar="نبذة عني">About Me</span>
+   </button>
+   <button class="desktop-icon" onclick="openWindow('skills')">
+    <span class="icon-box">⌘</span><span data-en="Tech Arsenal" data-ar="المهارات التقنية">Tech Arsenal</span>
+   </button>
+   <button class="desktop-icon" onclick="openWindow('projects')">
+    <span class="icon-box">▤</span><span data-en="Projects" data-ar="المشاريع">Projects</span>
+   </button>
+   <button class="desktop-icon" onclick="openWindow('achievement')">
+    <span class="icon-box">✧</span><span data-en="Achievement" data-ar="الإنجاز">Achievement</span>
+   </button>
+   <button class="desktop-icon" onclick="openWindow('contact')">
+    <span class="icon-box">✉</span><span data-en="Contact" data-ar="التواصل">Contact</span>
+   </button>
+   <button class="desktop-icon" onclick="openWindow('terminal')">
+    <span class="icon-box">>_</span><span>Terminal</span>
+   </button>
   </div>
+  <div class="desktop-note">THINK LIKE AN ATTACKER.<br>DEFEND LIKE A PROTECTOR.<br><span style="color:var(--pink)">● READY</span></div>
+
+  <!-- WINDOWS -->
+  <div class="window hidden" id="about">
+   <div class="window-head"><span>ABOUT_ME / profile.txt</span><div class="window-controls"><button onclick="closeWindow('about')"></button><button onclick="closeWindow('about')"></button><button onclick="closeWindow('about')"></button></div></div>
+   <div class="window-body">
+    <div class="window-kicker">USER PROFILE / 001</div>
+    <h2>Fajr Albalawi<span style="color:var(--pink)">.</span></h2>
+    <p data-en="I'm an Information Technology student at the University of Tabuk, College of Computers and Information Technology, specializing in Cybersecurity. I'm currently in my final academic semester, developing my technical foundation through hands-on learning, labs, and projects." data-ar="أنا طالبة تقنية معلومات في جامعة تبوك، كلية الحاسبات وتقنية المعلومات، مسار الأمن السيبراني. أدرس حالياً في الفصل الأخير، وأعمل على تطوير مهاراتي التقنية من خلال التعلم العملي والمختبرات والمشاريع.">I'm an Information Technology student at the University of Tabuk, College of Computers and Information Technology, specializing in Cybersecurity. I'm currently in my final academic semester, developing my technical foundation through hands-on learning, labs, and projects.</p>
+    <div class="mini-grid">
+     <div class="mini-card"><h3>EDUCATION</h3><p>University of Tabuk<br>Information Technology</p></div>
+     <div class="mini-card"><h3>FOCUS</h3><p>Cybersecurity<br>SOC / Purple Team</p></div>
+    </div>
+    <p style="color:var(--pink);font-family:var(--mono)">"Think like an attacker. Defend like a protector."</p>
+   </div>
+  </div>
+
+  <div class="window hidden" id="skills">
+   <div class="window-head"><span>TECH_ARSENAL / skills.exe</span><div class="window-controls"><button onclick="closeWindow('skills')"></button><button onclick="closeWindow('skills')"></button><button onclick="closeWindow('skills')"></button></div></div>
+   <div class="window-body">
+    <div class="window-kicker">TECHNICAL AREAS</div><h2>What I'm exploring.</h2>
+    <div class="mini-grid">
+     <div class="mini-card"><h3>SOC & DETECTION</h3><p>Security monitoring, log analysis, incident response.</p><div class="tag-list"><span class="tag">SIEM</span><span class="tag">Logs</span></div></div>
+     <div class="mini-card"><h3>NETWORK SECURITY</h3><p>Network traffic and protocol analysis.</p><div class="tag-list"><span class="tag">TCP/IP</span><span class="tag">Wireshark</span></div></div>
+     <div class="mini-card"><h3>IDENTITY & ACCESS</h3><p>Directory services and account security.</p><div class="tag-list"><span class="tag">Active Directory</span><span class="tag">IAM</span></div></div>
+     <div class="mini-card"><h3>THREAT ANALYSIS</h3><p>Threat behavior, investigation, detection.</p><div class="tag-list"><span class="tag">DFIR</span><span class="tag">MITRE ATT&CK</span></div></div>
+     <div class="mini-card"><h3>SYSTEMS</h3><p>Operating systems and virtualization.</p><div class="tag-list"><span class="tag">Linux</span><span class="tag">Windows</span></div></div>
+     <div class="mini-card"><h3>APPLICATION SECURITY</h3><p>Web security concepts and vulnerabilities.</p><div class="tag-list"><span class="tag">OWASP</span><span class="tag">AppSec</span></div></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="window hidden" id="projects">
+   <div class="window-head"><span>PROJECTS / directory</span><div class="window-controls"><button onclick="closeWindow('projects')"></button><button onclick="closeWindow('projects')"></button><button onclick="closeWindow('projects')"></button></div></div>
+   <div class="window-body">
+    <div class="window-kicker">SELECTED CYBERSECURITY WORK</div><h2>Project directory.</h2>
+    <div class="project-list">
+     <div class="project-card"><div class="project-meta"><span>PROJECT_01</span><span>ACTIVE DIRECTORY</span></div><h3>AD Purple Team Lab</h3><p>A virtual enterprise lab exploring Active Directory attack and defense. Planned scenarios include controlled Password Spraying and Kerberoasting simulations, event monitoring, log analysis, and detection opportunities.</p><div class="tag-list"><span class="tag">Active Directory</span><span class="tag">Detection</span><span class="tag">Analysis</span></div></div>
+     <div class="project-card"><div class="project-meta"><span>PROJECT_02</span><span>CYBERSECURITY</span></div><h3>Project 02 — Details pending</h3><p>Project name and description will be added once finalized.</p></div>
+     <div class="project-card"><div class="project-meta"><span>PROJECT_03</span><span>CYBERSECURITY</span></div><h3>Project 03 — Details pending</h3><p>Project name and description will be added once finalized.</p></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="window hidden" id="achievement">
+   <div class="window-head"><span>ACHIEVEMENT / record.log</span><div class="window-controls"><button onclick="closeWindow('achievement')"></button><button onclick="closeWindow('achievement')"></button><button onclick="closeWindow('achievement')"></button></div></div>
+   <div class="window-body">
+    <div class="window-kicker">RECOGNITION / 2026</div><h2>Riyadah AI Hackathon</h2>
+    <div style="display:flex;align-items:center;gap:25px;flex-wrap:wrap">
+     <div class="award-number">03</div><div><h3 style="font-size:16px;color:var(--pink)">THIRD PLACE</h3><p>Team إتمام — Project تمام (TAMAM).</p></div>
+    </div>
+    <p>An AI-powered concept for a property and owners' association platform, designed to analyze maintenance requests and suggest priorities.</p>
+    <div class="tag-list"><span class="tag">Artificial Intelligence</span><span class="tag">Digital Solutions</span><span class="tag">Hackathon</span></div>
+   </div>
+  </div>
+
+  <div class="window hidden" id="contact">
+   <div class="window-head"><span>CONTACT / connection</span><div class="window-controls"><button onclick="closeWindow('contact')"></button><button onclick="closeWindow('contact')"></button><button onclick="closeWindow('contact')"></button></div></div>
+   <div class="window-body">
+    <div class="window-kicker">ESTABLISH CONNECTION</div><h2>Let's connect.</h2>
+    <p>Open to connecting with cybersecurity professionals, learning opportunities, and meaningful collaborations.</p>
+    <a class="contact-link" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank">OPEN LINKEDIN PROFILE ↗</a>
+   </div>
+  </div>
+
+  <div class="window hidden" id="terminal">
+   <div class="window-head"><span>TERMINAL / command-line</span><div class="window-controls"><button onclick="closeWindow('terminal')"></button><button onclick="closeWindow('terminal')"></button><button onclick="closeWindow('terminal')"></button></div></div>
+   <div class="window-body">
+    <div class="window-kicker">FAJR SHELL / INTERACTIVE</div>
+    <div id="terminalOutput" style="font:11px/2 var(--mono);color:#bcb4c9;margin-top:15px">Welcome to FAJR OS.<br>Type help to see available commands.</div>
+    <form onsubmit="runCommand(event)" style="display:flex;gap:9px;margin-top:18px">
+     <span style="color:var(--pink);font:12px var(--mono)">fajr@os:~$</span>
+     <input id="commandInput" autocomplete="off" style="flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid #53415e;color:white;outline:none;font:12px var(--mono)">
+    </form>
+   </div>
+  </div>
+ </main>
+
+ <footer class="taskbar">
+  <div class="task-left"><button class="task-start" onclick="closeAll()">⌘ START</button><span class="task-text">FAJR OS / WORKSPACE</span></div>
+  <div class="task-clock" id="taskClock">SYSTEM READY</div>
+ </footer>
 </div>
 
 <script>
-const bootMessages=[
-  "[ OK ] Loading portfolio environment...",
-  "[ OK ] Initializing security modules...",
-  "[ OK ] Loading project directory...",
-  "[ OK ] Establishing local session...",
-  "[ OK ] FAJR OS is ready."
+const lines=[
+ "[ OK ] Initializing system kernel...",
+ "[ OK ] Loading security modules...",
+ "[ OK ] Checking system integrity...",
+ "[ OK ] Establishing secure session...",
+ "[ OK ] Loading user environment...",
+ "[ OK ] Preparing FAJR workspace...",
+ "[ OK ] All systems operational."
 ];
-let progress=0,bootIndex=0;
+let progress=0,lineIndex=0;
+const log=document.getElementById("bootLog");
+const fill=document.getElementById("progressFill");
+const percent=document.getElementById("percent");
+const enter=document.getElementById("enterBtn");
+const label=document.getElementById("progressLabel");
+
 const bootTimer=setInterval(()=>{
-  progress+=4;
-  document.getElementById("progressBar").style.width=progress+"%";
-  if(progress%20===0 && bootIndex<bootMessages.length){
-    const line=document.createElement("div");
-    line.textContent=bootMessages[bootIndex++];
-    document.getElementById("bootLog").appendChild(line);
-  }
-  if(progress>=100){
-    clearInterval(bootTimer);
-    document.getElementById("bootButton").classList.remove("hidden");
-  }
+ progress+=2;
+ fill.style.width=progress+"%";
+ percent.textContent=progress+"%";
+ if(progress%14===0&&lineIndex<lines.length){
+  const div=document.createElement("div");
+  div.innerHTML='<span>'+lines[lineIndex].slice(0,6)+'</span>'+lines[lineIndex].slice(6);
+  log.appendChild(div);lineIndex++;
+ }
+ if(progress>=100){
+  clearInterval(bootTimer);
+  label.textContent="INITIALIZATION COMPLETE";
+  enter.classList.add("ready");
+ }
 },65);
 
-function enterSystem(){
-  document.getElementById("boot").classList.add("hidden");
-  document.getElementById("desktop").classList.remove("hidden");
-  document.getElementById("terminalInput").focus();
+function enterDesktop(){
+ document.getElementById("boot").classList.add("hidden");
+ document.getElementById("desktop").classList.remove("hidden");
 }
-function showCV(){
-  alert("Your CV is coming soon. The download button will be activated when the PDF is ready.");
+function openWindow(id){
+ closeAll();
+ document.getElementById(id).classList.remove("hidden");
 }
-function toggleLanguage(){
-  const root=document.getElementById("mainContent");
-  const isArabic=root.classList.toggle("lang-ar");
-  document.documentElement.lang=isArabic?"ar":"en";
-  document.getElementById("langButton").textContent=isArabic?"English":"العربية";
-  document.querySelectorAll("[data-en]").forEach(el=>{
-    el.textContent=isArabic?el.dataset.ar:el.dataset.en;
-  });
-}
-function updateClock(){
-  document.getElementById("clock").textContent=new Date().toLocaleTimeString([],{
-    hour:"2-digit",minute:"2-digit"
-  });
-}
-updateClock();setInterval(updateClock,1000);
+function closeWindow(id){document.getElementById(id).classList.add("hidden")}
+function closeAll(){document.querySelectorAll(".window").forEach(w=>w.classList.add("hidden"))}
 
-const projects=[
-{
-title:"Enterprise Active Directory Security Assessment & Attack Detection",
-category:"PURPLE TEAM",
-overview:"Design and build an isolated enterprise-style lab based on Microsoft Active Directory. The project explores identity and access security through controlled attack simulations, followed by event analysis, detection engineering, and security recommendations.",
-sections:[
-["Technical Objectives",[
-"Build an Active Directory lab with a Domain Controller and domain-joined Windows endpoints.",
-"Understand domain users, groups, service accounts, privileges, and password policies.",
-"Assess common Active Directory security weaknesses.",
-"Collect and analyze Windows Security Event Logs and Sysmon events.",
-"Develop detection rules and map scenarios to MITRE ATT&CK."
-]],
-["Planned Lab Architecture",[
-"Windows Server — Domain Controller.",
-"Windows 10/11 — domain-joined client endpoints.",
-"Kali Linux — isolated testing machine.",
-"Wazuh — centralized monitoring and analysis.",
-"VMware Workstation — virtual lab infrastructure."
-]],
-["Controlled Red Team Scenarios",[
-"Active Directory Enumeration.",
-"Kerberoasting and AS-REP Roasting simulations.",
-"Controlled Password Spraying scenarios.",
-"Privilege escalation path assessment.",
-"Lateral movement behavior analysis."
-]],
-["Blue Team Detection & Investigation",[
-"Monitor authentication and account management events.",
-"Analyze Sysmon process creation and system activity.",
-"Identify suspicious privileged account activity.",
-"Investigate alerts and correlate events across endpoints.",
-"Document findings, detection gaps, and remediation recommendations."
-]],
-["Tools & Technologies",[
-"Microsoft Windows Server and Active Directory.",
-"Kali Linux, VMware Workstation, and Windows VMs.",
-"Sysmon, Windows Event Viewer, and Wazuh.",
-"BloodHound Community Edition, Impacket, and Wireshark.",
-"MITRE ATT&CK."
-]],
-["Expected Deliverables",[
-"Lab architecture diagram and configuration documentation.",
-"Attack scenario documentation and MITRE ATT&CK mapping.",
-"Windows event analysis and Sysmon configuration.",
-"Detection rules and incident investigation reports.",
-"Security assessment report and remediation recommendations."
-]]
-]
-},
-{
-title:"SIEM-Based Threat Detection, Detection Engineering & Incident Response",
-category:"BLUE TEAM",
-overview:"Design a centralized SIEM environment to collect and analyze security events from Windows and Linux systems. The project focuses on building testable detection use cases, investigating alerts, and documenting an organized incident response workflow.",
-sections:[
-["Technical Objectives",[
-"Deploy a centralized SIEM monitoring environment.",
-"Connect multiple log sources and endpoints.",
-"Analyze Windows Security Events, Sysmon, and Linux authentication logs.",
-"Develop custom detection rules and test their behavior.",
-"Perform alert triage and investigate suspicious activity.",
-"Review false positives and document detection coverage."
-]],
-["Planned Lab Architecture",[
-"Windows endpoint and Windows Security Events.",
-"Linux endpoint and authentication logs.",
-"Wazuh Server, Indexer, Dashboard, and Agents.",
-"Sysmon for Windows endpoint telemetry.",
-"Optional Suricata integration for network alerts."
-]],
-["Detection Use Cases",[
-"Brute force and repeated failed authentication detection.",
-"Suspicious authentication patterns.",
-"Privileged account activity monitoring.",
-"Suspicious process execution.",
-"Account creation and group membership changes.",
-"Linux SSH authentication monitoring.",
-"Network threat alerts using Suricata."
-]],
-["Detection Engineering",[
-"Define a detection objective and relevant log source.",
-"Identify suitable event fields and event identifiers.",
-"Document detection logic and rule configuration.",
-"Create repeatable test scenarios and expected alerts.",
-"Consider false positives and map detections to MITRE ATT&CK.",
-"Document recommended response actions."
-]],
-["Incident Response Workflow",[
-"Alert Triage and Initial Investigation.",
-"Evidence Collection and Scope Assessment.",
-"Incident Classification.",
-"Containment Recommendations.",
-"Recovery Considerations and Incident Documentation."
-]],
-["Tools & Technologies",[
-"Wazuh, Sysmon, Windows Event Viewer.",
-"Linux System Logs and Ubuntu Server.",
-"Suricata, Wireshark, and VMware.",
-"MITRE ATT&CK and Sigma Rules where applicable."
-]],
-["Expected Deliverables",[
-"SIEM architecture and log collection configuration.",
-"Connected endpoint documentation.",
-"Custom detection rules and detection use case library.",
-"Alert investigation reports and response playbooks.",
-"False positive analysis and detection coverage assessment.",
-"Final technical report."
-]]
-]
-},
-{
-title:"Web Application Security Assessment & Penetration Testing",
-category:"RED TEAM / APPLICATION SECURITY",
-overview:"Conduct a structured security assessment of a deliberately vulnerable web application in an authorized lab. The project explores common web vulnerabilities, validates technical findings, documents their impact, and verifies remediation through retesting.",
-sections:[
-["Technical Objectives",[
-"Understand HTTP/HTTPS requests and responses.",
-"Perform web application reconnaissance.",
-"Assess authentication, authorization, and access control.",
-"Identify and validate common application vulnerabilities.",
-"Document evidence, severity, impact, and remediation.",
-"Retest findings after fixes."
-]],
-["Planned Testing Environment",[
-"OWASP Juice Shop as a primary vulnerable application.",
-"DVWA for additional controlled exercises.",
-"Local deployment or isolated virtual lab environment.",
-"Testing limited to explicitly authorized applications."
-]],
-["Testing Methodology",[
-"Reconnaissance: identify application components and input points.",
-"Authentication Testing: review login and session behavior.",
-"Authorization Testing: assess access control and IDOR scenarios.",
-"Injection Testing: explore SQL Injection in the lab.",
-"Cross-Site Scripting: study Reflected, Stored, and DOM-based XSS where applicable.",
-"Security Misconfiguration: review security headers and information exposure.",
-"Retesting: verify whether identified issues have been resolved."
-]],
-["Tools & Technologies",[
-"Burp Suite Community Edition and OWASP ZAP.",
-"OWASP Juice Shop and DVWA.",
-"Nmap, Wireshark, and Docker.",
-"Browser Developer Tools, HTTP/HTTPS, and OWASP Top 10."
-]],
-["Vulnerability Reporting",[
-"Vulnerability name and affected component.",
-"Severity and technical description.",
-"Evidence and reproducible test steps.",
-"Potential impact and root cause.",
-"Remediation recommendations.",
-"Retesting result and final status."
-]],
-["Expected Deliverables",[
-"Application architecture overview and testing scope.",
-"Reconnaissance notes and HTTP evidence.",
-"Vulnerability assessment report and lab proof of concept.",
-"Risk classification and remediation recommendations.",
-"Retesting documentation and final penetration testing report."
-]]
-]
+let lang="en";
+function toggleLang(){
+ lang=lang==="en"?"ar":"en";
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("langBtn").textContent=lang==="ar"?"English":"عربي";
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.innerHTML=el.getAttribute("data-"+lang);
+ });
+ document.getElementById("desktopHint").textContent=lang==="ar"?"اختاري أيقونة لاستكشاف ملفي الشخصي.":"Select an icon to explore my portfolio.";
 }
-];
+function runCommand(e){
+ e.preventDefault();
+ const input=document.getElementById("commandInput");
+ const output=document.getElementById("terminalOutput");
+ const cmd=input.value.trim().toLowerCase();
+ const responses={
+  help:"Available: about, skills, projects, achievement, contact, clear",
+  about:"Fajr Albalawi | IT student | Cybersecurity track | University of Tabuk",
+  skills:"SOC, SIEM, Active Directory, IAM, DFIR, Wireshark, Linux, OWASP",
+  projects:"AD Purple Team Lab | Cybersecurity Project 02 | Cybersecurity Project 03",
+  achievement:"Riyadah AI Hackathon — Third Place — Team إتمام",
+  contact:"LinkedIn: linkedin.com/in/fajr-albalawi/",
+  clear:"CLEAR"
+ };
+ if(cmd==="clear"){output.innerHTML="Terminal cleared.";input.value="";return}
+ output.innerHTML+="<br><span style='color:#f18acb'>fajr@os:~$ "+cmd+"</span><br>"+(responses[cmd]||"Command not found. Type help.");
+ input.value="";
+}
+function clock(){
+ const now=new Date();
+ const time=now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+ document.getElementById("clock").textContent=time;
+ document.getElementById("taskClock").textContent=time+" / ONLINE";
+}
+setInterval(clock,1000);clock();
 
-function openProject(index){
-  const p=projects[index];
-  document.getElementById("modalTitle").textContent=p.category+" / PLANNED";
-  let html=`<div class="kicker">PROJECT ${String(index+1).padStart(2,"0")} · ${p.category}</div>
-  <h2>${p.title}</h2><div class="project-status">PLANNED — NOT YET IMPLEMENTED</div>
-  <h3>Project Overview</h3><p>${p.overview}</p>`;
-  p.sections.forEach(section=>{
-    html+=`<h3>${section[0]}</h3><ul>${section[1].map(item=>`<li>${item}</li>`).join("")}</ul>`;
-  });
-  html+=`<p style="font-size:11px;color:#a99bb4;border-top:1px solid #342744;padding-top:15px">All planned testing activities are intended for isolated, authorized lab environments. No results are claimed before implementation and validation.</p>`;
-  document.getElementById("modalBody").innerHTML=html;
-  document.getElementById("projectModal").classList.add("show");
+// Ambient desktop particles
+const canvas=document.getElementById("particles"),ctx=canvas.getContext("2d");
+let dots=[];
+function resize(){
+ canvas.width=canvas.clientWidth;
+ canvas.height=canvas.clientHeight;
+ dots=Array.from({length:55},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}));
 }
-function closeProject(){
-  document.getElementById("projectModal").classList.remove("show");
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ dots.forEach(d=>{
+  d.x+=d.vx;d.y+=d.vy;
+  if(d.x<0||d.x>canvas.width)d.vx*=-1;
+  if(d.y<0||d.y>canvas.height)d.vy*=-1;
+  ctx.beginPath();ctx.arc(d.x,d.y,1.2,0,Math.PI*2);
+  ctx.fillStyle="rgba(223,151,218,.5)";ctx.fill();
+ });
+ requestAnimationFrame(draw);
 }
-
-const terminalHelp={
-help:"Available commands:\nhelp       Show available commands\nwhoami     About the portfolio owner\nabout      Display profile summary\nskills     List technical areas\nprojects   List featured projects\nproject 1  Open Active Directory project\nproject 2  Open SIEM project\nproject 3  Open Web Security project\ncerts      List certifications and training\nachievement Show hackathon achievement\ncontact    Display contact information\nclear      Clear terminal",
-whoami:"Fajr Albalawi\nCybersecurity | Information Technology\nFocus: Purple Team, Threat Detection, and Security Analysis.",
-about:"Cybersecurity-focused IT profile.\nInterested in understanding attack techniques, analyzing system behavior, and strengthening detection and defense capabilities.",
-skills:"Networking: TCP/IP, DNS, DHCP, Wireshark\nSystems: Linux, Windows, VMware\nIdentity: Active Directory, IAM fundamentals\nBlue Team: SIEM, Wazuh, Sysmon, DFIR fundamentals\nFrameworks: MITRE ATT&CK, OWASP Top 10",
-projects:"01 — Enterprise Active Directory Security Assessment & Attack Detection [PLANNED]\n02 — SIEM-Based Threat Detection, Detection Engineering & Incident Response [PLANNED]\n03 — Web Application Security Assessment & Penetration Testing [PLANNED]\nType project 1, project 2, or project 3 to explore.",
-certs:"Professional certification track:\nCompTIA Security+\neJPT — Junior Penetration Tester\nBlue Team Level 1 (BTL1)\n\nTraining:\nCisco Networking Academy — Introduction to Cybersecurity\nIBM — Cybersecurity Fundamentals\nCompTIA Network+\nCompTIA Linux+\nCompTIA Security+\nBlue Team Level 1\neJPT",
-achievement:"Third Place — Riyadah AI Hackathon 2026\nProject: TAMAM | Team: إتمام\nAI-powered platform for property and owners' associations maintenance requests.",
-contact:"Email: ffajr435s@gmail.com\nLinkedIn: linkedin.com/in/fajr-albalawi/"
-};
-const termForm=document.getElementById("termForm");
-termForm.addEventListener("submit",function(e){
-  e.preventDefault();
-  const input=document.getElementById("terminalInput");
-  const command=input.value.trim().toLowerCase();
-  if(!command)return;
-  const output=document.getElementById("termOutput");
-  const prompt=document.createElement("div");
-  prompt.innerHTML=`<span class="term-line">fajr@security:~$</span> ${escapeHTML(command)}`;
-  output.appendChild(prompt);
-  if(command==="clear"){
-    output.innerHTML="";
-  }else{
-    let response=terminalHelp[command];
-    const projectMatch=command.match(/^project\s+([1-3])$/);
-    if(projectMatch){
-      const index=Number(projectMatch[1])-1;
-      response="Opening project details...";
-      setTimeout(()=>openProject(index),150);
-    }
-    if(command==="contact"){
-      response+="\nEmail link: mailto:ffajr435s@gmail.com";
-    }
-    if(!response)response=`Command not found: ${command}\nType "help" to see available commands.`;
-    const result=document.createElement("div");
-    result.style.whiteSpace="pre-wrap";
-    result.style.marginBottom="12px";
-    result.textContent=response;
-    output.appendChild(result);
-  }
-  input.value="";
-  output.scrollTop=output.scrollHeight;
-});
-function escapeHTML(str){
-  return str.replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[char]);
-}
+window.addEventListener("resize",resize);
+resize();draw();
 </script>
 </body>
 </html>
