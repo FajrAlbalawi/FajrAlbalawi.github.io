@@ -1,223 +1,1253 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fajr Albalawi | Cybersecurity Portfolio</title>
-<meta name="description" content="Fajr Albalawi — Information Technology student specializing in Cybersecurity. Explore projects, skills and experience.">
+<meta name="theme-color" content="#090611">
+<meta name="description" content="Fajr Albalawi | Cybersecurity Portfolio">
+<title>Fajr Albalawi | Cybersecurity</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --bg:#080910;
-  --panel:#10111c;
-  --purple:#a78bfa;
-  --text:#f4f2fa;
-  --muted:#9998aa;
-  --border:#252437;
+  --bg: #090611;
+  --panel: rgba(24, 15, 37, .78);
+  --text: #f8f2ff;
+  --muted: #b7a9c8;
+  --pink: #ff69c9;
+  --purple: #a879ff;
+  --line: rgba(207, 166, 255, .18);
+  --mono: "DM Mono", monospace;
+  --sans: "Manrope", sans-serif;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
 body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,sans-serif;
-  line-height:1.7;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  overflow-x: hidden;
 }
-a {color:inherit;text-decoration:none}
-.container {width:min(1080px,90%);margin:auto}
-nav {
-  height:76px;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--border);
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(168,121,255,.17), transparent 38%),
+    radial-gradient(ellipse at 85% 35%, rgba(255,105,201,.13), transparent 34%),
+    linear-gradient(145deg, #090611, #0c0714 55%, #10091a);
 }
-.logo {font-size:20px;font-weight:800;letter-spacing:2px}
-.logo span {color:var(--purple)}
-.navlinks {display:flex;gap:27px;font-size:13px;color:var(--muted)}
-.navlinks a:hover {color:var(--purple)}
-.hero {padding:115px 0 105px}
-.tag {
-  display:inline-block;color:var(--purple);
-  border:1px solid #41315f;border-radius:30px;
-  padding:5px 13px;font:12px 'JetBrains Mono',monospace;
-  margin-bottom:25px;
+
+#network {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
 }
-.hero h1 {font-size:clamp(42px,8vw,76px);line-height:1.1;letter-spacing:-3px}
-.hero h1 span {color:var(--purple)}
-.hero p {color:var(--muted);max-width:610px;margin:25px 0;font-size:16px}
-.buttons {display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.btn {padding:12px 21px;border-radius:7px;font-size:13px;font-weight:600}
-.primary {background:var(--purple);color:#100d1a}
-.secondary {border:1px solid var(--border)}
-section {padding:65px 0}
-.section-label {
-  color:var(--purple);font:12px 'JetBrains Mono',monospace;
-  margin-bottom:10px;
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+.wrap { width: min(1120px, calc(100% - 44px)); margin: auto; }
+.mono { font-family: var(--mono); }
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: rgba(9,6,17,.78);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
 }
-h2 {font-size:30px;letter-spacing:-1px;margin-bottom:27px}
-.about {max-width:750px;color:var(--muted)}
-.grid {display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
-.card {
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:12px;padding:25px;transition:.2s;
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
-.card:hover {border-color:var(--purple);transform:translateY(-3px)}
-.card h3 {font-size:17px;margin:12px 0 8px}
-.card p {font-size:13px;color:var(--muted)}
-.card .number {font:12px 'JetBrains Mono',monospace;color:var(--purple)}
-.skills {display:flex;flex-wrap:wrap;gap:11px}
-.skill {
-  background:var(--panel);border:1px solid var(--border);
-  padding:10px 16px;border-radius:7px;font-size:13px;color:#d5cde8;
+
+.brand {
+  font-weight: 800;
+  letter-spacing: .1em;
+  font-size: 18px;
 }
-.timeline {border-left:1px solid #51416f;padding-left:23px}
-.timeline p {color:var(--muted);font-size:14px;margin-top:8px}
-.timeline h3 {font-size:17px}
-.contact {
-  background:linear-gradient(120deg,#171226,#10111c);
-  border:1px solid var(--border);border-radius:14px;padding:38px;
+
+.brand span { color: var(--pink); }
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  color: var(--muted);
+  font: 11px var(--mono);
 }
-.contact p {color:var(--muted);margin:12px 0 22px}
-footer {padding:30px 0;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
-footer .container {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:650px) {
-  .navlinks {gap:12px;font-size:11px}
-  .grid {grid-template-columns:1fr}
-  .hero {padding:85px 0}
-  h2 {font-size:25px}
-  .contact {padding:25px}
+
+.navlinks a { transition: .2s; }
+.navlinks a:hover { color: var(--pink); }
+
+.navright { display: flex; gap: 10px; }
+
+.lang, .menu {
+  border: 1px solid var(--line);
+  background: #160e22;
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 9px;
+  font: 11px var(--mono);
+  cursor: pointer;
+}
+
+.menu { display: none; }
+
+.hero {
+  min-height: 790px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 45px;
+  padding-top: 110px;
+  position: relative;
+}
+
+.eyebrow {
+  font: 12px var(--mono);
+  letter-spacing: .17em;
+  color: var(--pink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9bffc6;
+  box-shadow: 0 0 14px #8dffc1;
+}
+
+.hero h1 {
+  font-size: clamp(50px, 7.5vw, 90px);
+  line-height: .98;
+  letter-spacing: -.065em;
+  margin: 26px 0 18px;
+  font-weight: 800;
+}
+
+.gradient {
+  background: linear-gradient(100deg, #fff 5%, #ff8bd6 46%, #a879ff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  font: clamp(13px, 1.4vw, 16px)/1.9 var(--mono);
+  color: #e6d8f7;
+  letter-spacing: .04em;
+}
+
+.role {
+  margin-top: 16px;
+  color: var(--pink);
+  font: 12px var(--mono);
+  letter-spacing: .06em;
+}
+
+.intro {
+  max-width: 570px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.95;
+  margin: 25px 0 30px;
+}
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  padding: 13px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: 11px var(--mono);
+  transition: .25s;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: linear-gradient(100deg, #f45ebd, #9868f7);
+  color: #13091b;
+  border: 0;
+  font-weight: 700;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px #b34dba30;
+}
+
+.hero-art {
+  position: relative;
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+}
+
+.orb {
+  width: min(340px, 75vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #bd8aff55;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: radial-gradient(circle, rgba(168,121,255,.13), rgba(255,105,201,.04) 50%, transparent 70%);
+  box-shadow: inset 0 0 65px #9d68ff18, 0 0 80px #a879ff12;
+  animation: float 7s ease-in-out infinite;
+}
+
+.orb::before, .orb::after {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border: 1px solid #ff8bd633;
+  border-radius: 50%;
+  transform: rotateX(68deg) rotate(30deg);
+}
+
+.orb::after {
+  inset: 2%;
+  transform: rotateX(68deg) rotate(-35deg);
+  border-color: #a879ff55;
+}
+
+.orbcore {
+  width: 115px;
+  height: 115px;
+  border-radius: 30px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #ff69c9, #9868f7);
+  box-shadow: 0 0 65px #bd62f788;
+  display: grid;
+  place-items: center;
+}
+
+.orbcore span {
+  transform: rotate(-45deg);
+  font: 700 37px var(--mono);
+  color: #160b20;
+}
+
+.floatlabel {
+  position: absolute;
+  font: 10px var(--mono);
+  color: #d7c4f5;
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #110a1cdd;
+  backdrop-filter: blur(8px);
+}
+
+.fl1 { top: 14%; left: 0; }
+.fl2 { right: -2%; top: 30%; }
+.fl3 { bottom: 13%; left: 8%; }
+
+.scrollhint {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 10px var(--mono);
+  letter-spacing: .2em;
+  color: #8f829f;
+}
+
+section {
+  padding: 100px 0;
+  border-top: 1px solid rgba(207,166,255,.09);
+}
+
+.sectionhead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.kicker {
+  font: 11px var(--mono);
+  color: var(--pink);
+  letter-spacing: .2em;
+}
+
+.sectionhead h2 {
+  font-size: clamp(31px, 5vw, 47px);
+  letter-spacing: -.05em;
+  margin: 10px 0 0;
+}
+
+.sectionnote {
+  color: #8f829f;
+  font: 10px var(--mono);
+}
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 27px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 70px #0002;
+}
+
+.aboutgrid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 20px;
+}
+
+.aboutcopy {
+  font-size: 14px;
+  line-height: 2;
+  color: #c8bdd5;
+}
+
+.aboutcopy strong { color: white; }
+
+.statgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 18px;
+  background: #170f23;
+}
+
+.stat b {
+  display: block;
+  font-size: 25px;
+  color: var(--pink);
+  margin-bottom: 7px;
+}
+
+.stat span {
+  font: 10px var(--mono);
+  color: var(--muted);
+}
+
+.skillrow { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.chip {
+  font: 11px var(--mono);
+  padding: 10px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #160e22;
+  color: #e6d8f7;
+}
+
+.chip::before { content: "✳ "; color: var(--pink); }
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.project {
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-7px);
+  border-color: #ff69c977;
+  box-shadow: 0 20px 55px #b34dba19;
+}
+
+.project::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #a879ff14;
+  right: -80px;
+  top: -75px;
+  pointer-events: none;
+}
+
+.projecttop {
+  display: flex;
+  justify-content: space-between;
+  color: var(--pink);
+  font: 10px var(--mono);
+}
+
+.project h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 28px 0 12px;
+}
+
+.project p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+.projectfoot {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font: 10px var(--mono);
+  color: #bba9d0;
+}
+
+.status { color: #ff9bd9; }
+
+.hackathon {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 22px;
+}
+
+.award {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+  background: linear-gradient(145deg, #291332, #171027 65%, #1c1230);
+  position: relative;
+  overflow: hidden;
+}
+
+.award::after {
+  content: "03";
+  position: absolute;
+  right: 15px;
+  bottom: -52px;
+  font-size: 190px;
+  font-weight: 800;
+  color: #ff8bd60d;
+  pointer-events: none;
+}
+
+.awardlabel {
+  font: 11px var(--mono);
+  color: #ff8bd6;
+  letter-spacing: .15em;
+}
+
+.award h3 {
+  font-size: 36px;
+  margin: 20px 0;
+}
+
+.award p {
+  color: #c6b4d8;
+  font: 12px var(--mono);
+}
+
+.hackdetails h3 { font-size: 22px; margin: 4px 0 12px; }
+
+.hackdetails p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.hackmeta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+
+.terminal { overflow: hidden; padding: 0; }
+
+.termbar {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 17px;
+  border-bottom: 1px solid var(--line);
+  background: #1a1026;
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #ff75c8; }
+.dot:nth-child(2) { background: #b18aff; }
+.dot:nth-child(3) { background: #6be2b0; }
+
+.termname {
+  margin-left: auto;
+  color: #9e8daf;
+  font: 10px var(--mono);
+}
+
+.termbody {
+  padding: 22px 24px;
+  min-height: 310px;
+  font: 12px/2 var(--mono);
+  color: #d8c9e8;
+}
+
+.termout {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 220px;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.promptline { display: flex; gap: 9px; align-items: center; }
+
+.prompt { color: #ff8bd6; }
+
+.terminput {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  font: 12px var(--mono);
+  width: 100%;
+  caret-color: #ff8bd6;
+}
+
+.termhelp {
+  color: #8e7e9e;
+  font: 10px var(--mono);
+  margin-top: 12px;
+}
+
+.contactgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contactcopy {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.contactlink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+  font: 12px var(--mono);
+}
+
+.contactlink span:last-child { color: var(--pink); }
+
+footer {
+  padding: 30px 0;
+  color: #82758f;
+  font: 10px var(--mono);
+  display: flex;
+  justify-content: space-between;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s, transform .7s;
+}
+
+.reveal.visible { opacity: 1; transform: none; }
+
+[dir="rtl"] body {
+  font-family: "IBM Plex Sans Arabic", var(--sans);
+}
+
+[dir="rtl"] .navlinks,
+[dir="rtl"] .mono,
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .tagline,
+[dir="rtl"] .sectionnote,
+[dir="rtl"] .kicker,
+[dir="rtl"] .chip,
+[dir="rtl"] .projecttop,
+[dir="rtl"] .projectfoot,
+[dir="rtl"] .awardlabel,
+[dir="rtl"] .award p,
+[dir="rtl"] .termname,
+[dir="rtl"] .termbody,
+[dir="rtl"] .contactlink,
+[dir="rtl"] footer {
+  font-family: "IBM Plex Sans Arabic", var(--mono);
+}
+
+[dir="rtl"] .fl1 { left: auto; right: 0; }
+[dir="rtl"] .fl2 { right: auto; left: -2%; }
+
+@keyframes float {
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@media(max-width: 800px) {
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: #100a19;
+    padding: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .navlinks.open { display: flex; }
+  .menu { display: block; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 125px;
+    min-height: auto;
+    padding-bottom: 85px;
+  }
+
+  .hero-art { min-height: 320px; grid-row: 1; }
+  .hero-copy { grid-row: 2; }
+  .scrollhint { display: none; }
+  .orb { width: 270px; }
+
+  .aboutgrid, .hackathon, .contactgrid { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: 1fr; }
+
+  .sectionhead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  section { padding: 75px 0; }
+  .hero h1 { font-size: clamp(48px, 14vw, 75px); }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
-<body>
-<div class="container">
-<nav>
-  <a href="#" class="logo">FAJR<span>.</span></a>
-  <div class="navlinks">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
 
-<header class="hero">
-  <div class="tag">CYBERSECURITY · INFORMATION TECHNOLOGY</div>
-  <h1>Hi, I'm Fajr.<br><span>Securing the digital world.</span></h1>
-  <p>
-    Information Technology student at the University of Tabuk,
-    focused on Cybersecurity, security operations, and exploring
-    both offensive and defensive security.
-  </p>
-  <div class="buttons">
-    <a class="btn primary" href="#projects">Explore My Work ↗</a>
-    <a class="btn secondary" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank">LinkedIn ↗</a>
+<body>
+
+<canvas id="network"></canvas>
+
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#home">FAJR<span>.</span></a>
+
+    <nav class="navlinks" id="navlinks">
+      <a href="#about" data-en="ABOUT" data-ar="نبذة">ABOUT</a>
+      <a href="#skills" data-en="SKILLS" data-ar="المهارات">SKILLS</a>
+      <a href="#projects" data-en="PROJECTS" data-ar="المشاريع">PROJECTS</a>
+      <a href="#achievement" data-en="HIGHLIGHT" data-ar="الإنجاز">HIGHLIGHT</a>
+      <a href="#terminal" data-en="TERMINAL" data-ar="الطرفية">TERMINAL</a>
+      <a href="#contact" data-en="CONTACT" data-ar="تواصل">CONTACT</a>
+    </nav>
+
+    <div class="navright">
+      <button class="lang" id="langBtn">عربي</button>
+      <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
   </div>
 </header>
 
-<section id="about">
-  <div class="section-label">01 / ABOUT ME</div>
-  <h2>Who I Am</h2>
-  <p class="about">
-    I am an Information Technology student at the University of Tabuk,
-    currently in my final semester, with an interest in Cybersecurity.
-    I enjoy learning how systems work, understanding security threats,
-    and building practical projects that connect technology with
-    real-world challenges. My interests include Purple Team operations,
-    threat detection, and security analysis.
-  </p>
-</section>
+<main>
 
-<section id="skills">
-  <div class="section-label">02 / TECHNICAL SKILLS</div>
-  <h2>My Toolkit</h2>
-  <div class="skills">
-    <span class="skill">Cybersecurity Fundamentals</span>
-    <span class="skill">Networking</span>
-    <span class="skill">Linux</span>
-    <span class="skill">Python</span>
-    <span class="skill">Wireshark</span>
-    <span class="skill">Active Directory</span>
-    <span class="skill">SQL & Databases</span>
-    <span class="skill">YOLO / Computer Vision</span>
-    <span class="skill">AI Fundamentals</span>
-    <span class="skill">Security Analysis</span>
-  </div>
-</section>
+<!-- HERO -->
+<section class="wrap hero" id="home">
 
-<section id="projects">
-  <div class="section-label">03 / SELECTED WORK</div>
-  <h2>Projects & Experience</h2>
-  <div class="grid">
-    <article class="card">
-      <div class="number">PROJECT 01</div>
-      <h3>TAMAM — Smart Property Platform</h3>
-      <p>
-        An AI-powered platform for property and owners' associations.
-        Uses AI to analyze maintenance requests and suggest priorities.
-        Developed as part of the Riyadah AI Hackathon team.
-      </p>
-    </article>
-    <article class="card">
-      <div class="number">PROJECT 02</div>
-      <h3>CHATTIE — AI Assistant</h3>
-      <p>
-        An AI assistant integrated into the University of Tabuk
-        web messaging system, using Google's Gemini technology.
-      </p>
-    </article>
-    <article class="card">
-      <div class="number">PROJECT 03</div>
-      <h3>YOLO11n — Object Detection</h3>
-      <p>
-        A computer vision project using YOLO11n, trained through
-        Google Colab and Roboflow for object detection.
-      </p>
-    </article>
-    <article class="card">
-      <div class="number">PROJECT 04</div>
-      <h3>Password Strength Checker</h3>
-      <p>
-        A Python application built with CustomTkinter to evaluate
-        password strength and demonstrate password security concepts.
-      </p>
-    </article>
-  </div>
-</section>
+  <div class="hero-copy reveal">
+    <div class="eyebrow">
+      <i class="pulse"></i>
+      <span data-en="CYBERSECURITY PORTFOLIO" data-ar="معرض أعمال الأمن السيبراني">CYBERSECURITY PORTFOLIO</span>
+    </div>
 
-<section id="education">
-  <div class="section-label">04 / EDUCATION</div>
-  <h2>Academic Background</h2>
-  <div class="timeline">
-    <h3>Bachelor's Degree in Information Technology</h3>
-    <p>College of Computers and Information Technology</p>
-    <p>University of Tabuk · Final Semester</p>
-    <p>Cybersecurity Track</p>
-  </div>
-</section>
+    <h1>
+      <span class="gradient">FAJR</span><br>
+      ALBALAWI
+    </h1>
 
-<section id="contact">
-  <div class="section-label">05 / GET IN TOUCH</div>
-  <div class="contact">
-    <h2>Let's Connect.</h2>
-    <p>
-      Interested in cybersecurity opportunities, collaboration,
-      and connecting with people in the technology field.
+    <div class="tagline"
+      data-en="THINK LIKE AN ATTACKER.<br>DEFEND LIKE A PROTECTOR."
+      data-ar="فكّري كالمهاجم.<br>واحمي كخط الدفاع.">
+      THINK LIKE AN ATTACKER.<br>
+      DEFEND LIKE A PROTECTOR.
+    </div>
+
+    <div class="role">
+      ASPIRING SOC ANALYST | ASPIRING PENETRATION TESTER
+    </div>
+
+    <p class="intro"
+      data-en="Cybersecurity student focused on understanding how attacks work, strengthening security, and turning technical knowledge into practical skills. Interested in SOC operations, threat detection, and security testing."
+      data-ar="طالبة تقنية معلومات في مسار الأمن السيبراني، أهتم بفهم أساليب الهجمات وتعزيز الحماية وتحويل المعرفة التقنية إلى مهارات عملية. أركز على عمليات مركز العمليات الأمنية واكتشاف التهديدات واختبار الأمن.">
+      Cybersecurity student focused on understanding how attacks work, strengthening security, and turning technical knowledge into practical skills. Interested in SOC operations, threat detection, and security testing.
     </p>
-    <div class="buttons">
-      <a class="btn primary" href="https://www.linkedin.com/in/fajr-albalawi/" target="_blank">Connect on LinkedIn ↗</a>
-      <a class="btn secondary" href="https://github.com/">GitHub ↗</a>
+
+    <div class="actions">
+      <a class="btn primary" href="#projects"
+        data-en="EXPLORE MY WORK ↗" data-ar="استعرض مشاريعي ↗">
+        EXPLORE MY WORK ↗
+      </a>
+      <a class="btn" href="#terminal"
+        data-en="OPEN TERMINAL _" data-ar="افتح الطرفية _">
+        OPEN TERMINAL _
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-art reveal">
+    <div class="orb">
+      <div class="orbcore"><span>FA</span></div>
+    </div>
+    <div class="floatlabel fl1">[ SOC / BLUE TEAM ]</div>
+    <div class="floatlabel fl2">[ ACTIVE DIRECTORY ]</div>
+    <div class="floatlabel fl3">[ SECURITY LAB ]</div>
+  </div>
+
+  <div class="scrollhint">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap reveal">
+    <div class="sectionhead">
+      <div>
+        <div class="kicker">01 / <span data-en="ABOUT ME" data-ar="نبذة عني">ABOUT ME</span></div>
+        <h2 data-en="Curiosity. Analysis. Defense." data-ar="فضول. تحليل. حماية.">
+          Curiosity. Analysis. Defense.
+        </h2>
+      </div>
+      <div class="sectionnote">A LITTLE ABOUT MY APPROACH</div>
+    </div>
+
+    <div class="aboutgrid">
+      <div class="glass">
+        <p class="aboutcopy"
+          data-en="I’m Fajr Albalawi, an Information Technology student at the <strong>University of Tabuk</strong>, specializing in Cybersecurity. I enjoy exploring the relationship between attack techniques and defensive controls — from understanding network activity to investigating suspicious behavior. I’m building practical labs to strengthen my skills in security monitoring, Active Directory, and incident analysis."
+          data-ar="أنا فجر البلوي، طالبة تقنية معلومات في <strong>جامعة تبوك</strong>، مسار الأمن السيبراني. يهمني فهم العلاقة بين أساليب الهجوم ووسائل الدفاع؛ من تحليل حركة الشبكة إلى التحقيق في الأنشطة المشبوهة. أعمل على بناء مختبرات عملية لتطوير مهاراتي في المراقبة الأمنية وActive Directory وتحليل الحوادث.">
+          I’m Fajr Albalawi, an Information Technology student at the <strong>University of Tabuk</strong>, specializing in Cybersecurity. I enjoy exploring the relationship between attack techniques and defensive controls — from understanding network activity to investigating suspicious behavior. I’m building practical labs to strengthen my skills in security monitoring, Active Directory, and incident analysis.
+        </p>
+      </div>
+
+      <div class="statgrid">
+        <div class="stat"><b>IT</b><span>FIELD OF STUDY</span></div>
+        <div class="stat"><b>CYBER</b><span>SPECIALIZATION</span></div>
+        <div class="stat"><b>SOC</b><span>AREA OF INTEREST</span></div>
+        <div class="stat"><b>AD</b><span>HANDS-ON LABS</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="container">
-    <span>© 2026 Fajr Albalawi</span>
-    <span>Built with curiosity & code.</span>
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sectionhead">
+      <div>
+        <div class="kicker">02 / TECHNICAL AREAS</div>
+        <h2 data-en="Tools & concepts" data-ar="أدوات ومفاهيم تقنية">Tools & concepts</h2>
+      </div>
+      <div class="sectionnote">LEARNING THROUGH PRACTICE</div>
+    </div>
+
+    <div class="glass">
+      <div class="skillrow">
+        <span class="chip">Active Directory</span>
+        <span class="chip">SIEM</span>
+        <span class="chip">SOC Operations</span>
+        <span class="chip">Wireshark</span>
+        <span class="chip">Network Analysis</span>
+        <span class="chip">Incident Response</span>
+        <span class="chip">Linux</span>
+        <span class="chip">Windows Security</span>
+        <span class="chip">Threat Detection</span>
+        <span class="chip">Security Monitoring</span>
+        <span class="chip">Python</span>
+        <span class="chip">TCP/IP</span>
+      </div>
+    </div>
   </div>
-</footer>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap reveal">
+    <div class="sectionhead">
+      <div>
+        <div class="kicker">03 / SELECTED WORK</div>
+        <h2 data-en="Cybersecurity projects" data-ar="مشاريع الأمن السيبراني">
+          Cybersecurity projects
+        </h2>
+      </div>
+      <div class="sectionnote">PRACTICAL SECURITY LABS</div>
+    </div>
+
+    <div class="projects">
+
+      <article class="glass project">
+        <div class="projecttop">
+          <span>PROJECT_01</span><span>01 / 03</span>
+        </div>
+        <h3>AD Purple Team Lab</h3>
+        <p
+          data-en="Active Directory Attack & Defense — building a virtual enterprise environment, simulating controlled lab scenarios, and reviewing security events to understand detection and response."
+          data-ar="مختبر الهجوم والدفاع باستخدام Active Directory: بناء بيئة شركة افتراضية، ومحاكاة سيناريوهات تدريبية مضبوطة، ومراجعة الأحداث الأمنية لفهم الاكتشاف والاستجابة.">
+          Active Directory Attack & Defense — building a virtual enterprise environment, simulating controlled lab scenarios, and reviewing security events to understand detection and response.
+        </p>
+        <div class="projectfoot">
+          <span>ACTIVE DIRECTORY</span>
+          <span class="status">IN PROGRESS</span>
+        </div>
+      </article>
+
+      <article class="glass project">
+        <div class="projecttop">
+          <span>PROJECT_02</span><span>02 / 03</span>
+        </div>
+        <h3 data-en="Cybersecurity Project 02" data-ar="مشروع الأمن السيبراني الثاني">
+          Cybersecurity Project 02
+        </h3>
+        <p data-en="Project details to be added. This card is reserved for the second cybersecurity project."
+           data-ar="ستضاف تفاصيل المشروع هنا. هذه البطاقة مخصصة لمشروع الأمن السيبراني الثاني.">
+          Project details to be added. This card is reserved for the second cybersecurity project.
+        </p>
+        <div class="projectfoot">
+          <span>CYBERSECURITY</span>
+          <span class="status">IN PROGRESS</span>
+        </div>
+      </article>
+
+      <article class="glass project">
+        <div class="projecttop">
+          <span>PROJECT_03</span><span>03 / 03</span>
+        </div>
+        <h3 data-en="Cybersecurity Project 03" data-ar="مشروع الأمن السيبراني الثالث">
+          Cybersecurity Project 03
+        </h3>
+        <p data-en="Project details to be added. This card is reserved for the third cybersecurity project."
+           data-ar="ستضاف تفاصيل المشروع هنا. هذه البطاقة مخصصة لمشروع الأمن السيبراني الثالث.">
+          Project details to be added. This card is reserved for the third cybersecurity project.
+        </p>
+        <div class="projectfoot">
+          <span>CYBERSECURITY</span>
+          <span class="status">IN PROGRESS</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- HACKATHON -->
+<section id="achievement">
+  <div class="wrap reveal">
+    <div class="sectionhead">
+      <div>
+        <div class="kicker">04 / HIGHLIGHT</div>
+        <h2 data-en="A milestone worth sharing" data-ar="إنجاز أعتز به">
+          A milestone worth sharing
+        </h2>
+      </div>
+      <div class="sectionnote">RIYADAH AI HACKATHON</div>
+    </div>
+
+    <div class="hackathon">
+      <div class="glass award">
+        <div class="awardlabel">RIYADAH AI HACKATHON / 2026</div>
+        <div>
+          <h3 data-en="3rd Place" data-ar="المركز الثالث">3rd Place</h3>
+          <p>TEAM: إتمام · PROJECT: TAMAM</p>
+        </div>
+      </div>
+
+      <div class="glass hackdetails">
+        <h3 data-en="Riyadah AI Hackathon" data-ar="هاكاثون ريادة الذكي">
+          Riyadah AI Hackathon
+        </h3>
+        <p
+          data-en="Our team developed TAMAM, an AI-powered platform for property and owners’ associations. The solution analyzes maintenance requests and helps suggest priorities. The project received third place in the Digital Services & Solutions track."
+          data-ar="طوّر فريقنا مشروع «تمام»، وهو منصة مدعومة بالذكاء الاصطناعي لخدمة العقارات وجمعيات الملاك. تحلل المنصة طلبات الصيانة وتساعد في اقتراح الأولويات. حقق المشروع المركز الثالث في مسار الخدمات والحلول الرقمية.">
+          Our team developed TAMAM, an AI-powered platform for property and owners’ associations. The solution analyzes maintenance requests and helps suggest priorities. The project received third place in the Digital Services & Solutions track.
+        </p>
+        <div class="hackmeta">
+          <span class="chip">AI</span>
+          <span class="chip">Digital Services & Solutions</span>
+          <span class="chip">Team إتمام</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINAL -->
+<section id="terminal">
+  <div class="wrap reveal">
+    <div class="sectionhead">
+      <div>
+        <div class="kicker">05 / INTERACTIVE</div>
+        <h2 data-en="Explore the terminal" data-ar="استكشف الطرفية">
+          Explore the terminal
+        </h2>
+      </div>
+      <div class="sectionnote">SIMULATED PORTFOLIO TERMINAL · SAFE MODE</div>
+    </div>
+
+    <div class="glass terminal">
+      <div class="termbar">
+        <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        <span class="termname">fajr@portfolio:~</span>
+      </div>
+
+      <div class="termbody">
+        <div class="termout" id="termout">Welcome to Fajr's interactive portfolio terminal.
+Type help to see available commands.
 </div>
+
+        <form class="promptline" id="termform">
+          <span class="prompt">visitor@fajr:~$</span>
+          <input class="terminput" id="terminput"
+            autocomplete="off" spellcheck="false"
+            aria-label="Terminal command">
+        </form>
+
+        <div class="termhelp">
+          Try: help · about · skills · projects · hackathon · contact · clear
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="sectionhead">
+      <div>
+        <div class="kicker">06 / GET IN TOUCH</div>
+        <h2 data-en="Let’s connect." data-ar="خلّنا نتواصل.">
+          Let’s connect.
+        </h2>
+      </div>
+      <div class="sectionnote">PROFESSIONAL CONNECTIONS</div>
+    </div>
+
+    <div class="contactgrid">
+      <div class="glass">
+        <p class="contactcopy"
+          data-en="Interested in cybersecurity, practical labs, and opportunities to learn and contribute. Feel free to connect with me."
+          data-ar="مهتمة بالأمن السيبراني والمختبرات العملية والفرص التي تتيح لي التعلم والمساهمة. يسعدني التواصل المهني.">
+          Interested in cybersecurity, practical labs, and opportunities to learn and contribute. Feel free to connect with me.
+        </p>
+      </div>
+
+      <div class="glass">
+        <a class="contactlink"
+          href="https://www.linkedin.com/in/fajr-albalawi/"
+          target="_blank" rel="noreferrer">
+          <span>LINKEDIN</span><span>↗</span>
+        </a>
+
+        <!-- Add your email address to the href below when ready -->
+        <a class="contactlink" href="mailto:">
+          <span>EMAIL</span><span>ADD EMAIL ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 FAJR ALBALAWI</span>
+  <span>BUILT WITH CURIOSITY <b style="color:#ff69c9">✳</b></span>
+</footer>
+
+<script>
+// LANGUAGE SWITCH
+const langBtn = document.getElementById("langBtn");
+let currentLang = "en";
+
+function setLanguage(lang) {
+  currentLang = lang;
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.innerHTML = element.dataset[lang];
+  });
+
+  langBtn.textContent = lang === "en" ? "عربي" : "English";
+}
+
+langBtn.addEventListener("click", () => {
+  setLanguage(currentLang === "en" ? "ar" : "en");
+});
+
+// MOBILE MENU
+const menuBtn = document.getElementById("menuBtn");
+const navlinks = document.getElementById("navlinks");
+
+menuBtn.addEventListener("click", () => {
+  navlinks.classList.toggle("open");
+});
+
+document.querySelectorAll("#navlinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    navlinks.classList.remove("open");
+  });
+});
+
+// INTERACTIVE TERMINAL
+const terminalOutput = document.getElementById("termout");
+const terminalInput = document.getElementById("terminput");
+const terminalForm = document.getElementById("termform");
+
+const commands = {
+  help: () =>
+`Available commands:
+
+  about      — who is Fajr?
+  skills     — technical areas
+  projects   — cybersecurity projects
+  hackathon  — achievement
+  contact    — LinkedIn
+  clear      — clear terminal`,
+
+  about: () =>
+`Fajr Albalawi
+Information Technology | Cybersecurity
+University of Tabuk
+
+Focus:
+SOC Operations
+Security Monitoring
+Active Directory
+Incident Analysis`,
+
+  skills: () =>
+`Active Directory
+SIEM
+SOC Operations
+Wireshark
+Network Analysis
+Incident Response
+Linux
+Windows Security
+Threat Detection
+Python
+TCP/IP`,
+
+  projects: () =>
+`PROJECT 01:
+AD Purple Team Lab
+Status: IN PROGRESS
+
+PROJECT 02:
+Cybersecurity Project 02
+Details to be added.
+
+PROJECT 03:
+Cybersecurity Project 03
+Details to be added.`,
+
+  hackathon: () =>
+`Riyadah AI Hackathon 2026
+
+Achievement: 3rd Place
+Track: Digital Services & Solutions
+Team: إتمام
+Project: TAMAM`,
+
+  contact: () =>
+`LinkedIn:
+linkedin.com/in/fajr-albalawi/`,
+
+  clear: () => "__CLEAR__"
+};
+
+terminalForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const command = terminalInput.value.trim().toLowerCase();
+
+  if (!command) return;
+
+  if (command === "clear") {
+    terminalOutput.textContent = "Terminal cleared.\n";
+    terminalInput.value = "";
+    return;
+  }
+
+  const result = commands[command]
+    ? commands[command]()
+    : `Command not found: ${command}\nType "help" to list available commands.`;
+
+  terminalOutput.textContent +=
+    `\nvisitor@fajr:~$ ${command}\n${result}\n`;
+
+  terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  terminalInput.value = "";
+});
+
+// SCROLL REVEAL ANIMATION
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// INTERACTIVE NETWORK BACKGROUND
+const canvas = document.getElementById("network");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let points = [];
+
+const mouse = {
+  x: -1000,
+  y: -1000
+};
+
+function resizeCanvas() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+
+  const count = Math.min(
+    95,
+    Math.floor(width * height / 14500)
+  );
+
+  points = Array.from({ length: count }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.28,
+    vy: (Math.random() - 0.5) * 0.28,
+    radius: Math.random() * 1.5 + 0.5
+  }));
+}
+
+function updateMouse(event) {
+  mouse.x = event.clientX;
+  mouse.y = event.clientY;
+}
+
+window.addEventListener("resize", resizeCanvas);
+window.addEventListener("pointermove", updateMouse, { passive: true });
+
+window.addEventListener("pointerleave", () => {
+  mouse.x = -1000;
+  mouse.y = -1000;
+});
+
+resizeCanvas();
+
+function animateNetwork() {
+  ctx.clearRect(0, 0, width, height);
+
+  points.forEach(point => {
+    const dx = mouse.x - point.x;
+    const dy = mouse.y - point.y;
+    const distance = Math.hypot(dx, dy);
+
+    // Mouse gently attracts nearby particles
+    if (distance < 145) {
+      point.vx += dx * 0.000012;
+      point.vy += dy * 0.000012;
+    }
+
+    point.x += point.vx;
+    point.y += point.vy;
+
+    point.vx *= 0.995;
+    point.vy *= 0.995;
+
+    if (point.x < 0 || point.x > width) point.vx *= -1;
+    if (point.y < 0 || point.y > height) point.vy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, point.radius, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(226,177,255,.7)";
+    ctx.fill();
+  });
+
+  // Connect nearby particles
+  for (let i = 0; i < points.length; i++) {
+    for (let j = i + 1; j < points.length; j++) {
+      const a = points[i];
+      const b = points[j];
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+
+      if (distance < 115) {
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+
+        ctx.strokeStyle =
+          `rgba(185,126,255,${(1 - distance / 115) * 0.22})`;
+
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+      }
+    }
+  }
+
+  requestAnimationFrame(animateNetwork);
+}
+
+animateNetwork();
+</script>
+
 </body>
 </html>
-
